@@ -1,200 +1,286 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------
+   Design system — modern indigo/violet on cool slate neutrals.
+   Every component reads colours from these tokens, so the whole app
+   re-themes from here.
+------------------------------------------------------------------- */
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+
+  /* Softer, more modern corner radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.375rem;
+}
+
 @layer base {
   :root {
-    --bg: #1E1B18;
-    --surface: #26221E;
-    --surface-2: #302A25;
-    --border: #4A4038;
-    --border-soft: #38322C;
-    --text: #F0E9DF;
-    --text-dim: #B4A697;
-    --text-faint: #7C7062;
-    --accent: #C9A66B;
-    --accent-soft: #8A7145;
-    --green: #7C9885;
-    --green-soft: #566A5C;
-    --red: #B5766A;
+    /* Dark mode (default) */
+    --bg: #0B0E14;
+    --surface: #121620;
+    --surface-2: #1A1F2B;
+    --border: #2A3140;
+    --border-soft: #1F2530;
+    --text: #E7EAF0;
+    --text-dim: #A3ABBD;
+    --text-faint: #7A8397;
+    --accent: #8B7CFF;
+    --accent-2: #5EC8F2;
+    --accent-soft: #5B4FD1;
+    --on-accent: #0B0E14;
+    --ring: rgba(139, 124, 255, 0.35);
+    --green: #34D399;
+    --green-soft: #1E5C49;
+    --red: #F87171;
 
-    /* Badge Design Tokens (Dark Mode) */
-    --badge-accent-bg: rgba(201, 166, 107, 0.16);
-    --badge-accent-text: #F3DEB8;
-    --badge-accent-border: rgba(201, 166, 107, 0.4);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+    --shadow-accent: 0 6px 18px -6px rgba(139, 124, 255, 0.55);
+    --bg-glow: radial-gradient(1200px 520px at 15% -10%, rgba(139, 124, 255, 0.14), transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, rgba(94, 200, 242, 0.08), transparent 60%);
 
-    --badge-neutral-bg: #302A25;
-    --badge-neutral-text: #E5DDD0;
-    --badge-neutral-border: #4A4038;
+    /* Badge tokens (dark) */
+    --badge-accent-bg: rgba(139, 124, 255, 0.16);
+    --badge-accent-text: #C9C1FF;
+    --badge-accent-border: rgba(139, 124, 255, 0.38);
 
-    --badge-success-bg: rgba(68, 104, 80, 0.35);
-    --badge-success-text: #86EFAC;
-    --badge-success-border: rgba(134, 239, 172, 0.4);
+    --badge-neutral-bg: #1A1F2B;
+    --badge-neutral-text: #D4D9E4;
+    --badge-neutral-border: #2A3140;
 
-    --badge-warning-bg: rgba(180, 83, 9, 0.3);
-    --badge-warning-text: #FDE047;
-    --badge-warning-border: rgba(253, 224, 71, 0.4);
+    --badge-success-bg: rgba(52, 211, 153, 0.14);
+    --badge-success-text: #6EE7B7;
+    --badge-success-border: rgba(52, 211, 153, 0.35);
 
-    --badge-danger-bg: rgba(185, 28, 28, 0.3);
+    --badge-warning-bg: rgba(251, 191, 36, 0.14);
+    --badge-warning-text: #FCD34D;
+    --badge-warning-border: rgba(251, 191, 36, 0.35);
+
+    --badge-danger-bg: rgba(248, 113, 113, 0.14);
     --badge-danger-text: #FCA5A5;
-    --badge-danger-border: rgba(252, 165, 165, 0.4);
+    --badge-danger-border: rgba(248, 113, 113, 0.35);
 
-    --badge-info-bg: rgba(59, 130, 246, 0.25);
-    --badge-info-text: #93C5FD;
-    --badge-info-border: rgba(147, 197, 253, 0.4);
+    --badge-info-bg: rgba(94, 200, 242, 0.14);
+    --badge-info-text: #93DDF8;
+    --badge-info-border: rgba(94, 200, 242, 0.35);
 
-    font-family: var(--font-ui), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color-scheme: dark;
+    font-family: var(--font-sans);
   }
 
   [data-theme="light"],
   .light {
-    --bg: #F7F5F0;
+    --bg: #F5F6FA;
     --surface: #FFFFFF;
-    --surface-2: #EDE8DE;
-    --border: #D8CFBF;
-    --border-soft: #E5DFD4;
-    --text: #1E1B18;
-    --text-dim: #3B342C;
-    --text-faint: #594E40;
-    --accent: #7A5313;
-    --accent-soft: #63420E;
-    --green: #1B5E20;
-    --green-soft: #B8DEC6;
-    --red: #9B1C1C;
+    --surface-2: #EEF0F6;
+    --border: #DDE1EA;
+    --border-soft: #E8EBF2;
+    --text: #0F172A;
+    --text-dim: #334155;
+    --text-faint: #5B6476;
+    --accent: #4F46E5;
+    --accent-2: #0891B2;
+    --accent-soft: #3730A3;
+    --on-accent: #FFFFFF;
+    --ring: rgba(79, 70, 229, 0.22);
+    --green: #047857;
+    --green-soft: #A7F3D0;
+    --red: #B91C1C;
 
-    /* Badge Design Tokens (Light Mode - Extra High Contrast WCAG AAA Compliant) */
-    --badge-accent-bg: #F5E8D0;
-    --badge-accent-text: #5A3A02;
-    --badge-accent-border: #D1B88B;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px -10px rgba(15, 23, 42, 0.12);
+    --shadow-accent: 0 6px 16px -6px rgba(79, 70, 229, 0.45);
+    --bg-glow: radial-gradient(1200px 520px at 15% -10%, rgba(79, 70, 229, 0.07), transparent 60%),
+      radial-gradient(900px 480px at 100% 0%, rgba(8, 145, 178, 0.05), transparent 60%);
 
-    --badge-neutral-bg: #EAE3D5;
-    --badge-neutral-text: #211B13;
-    --badge-neutral-border: #C8BEAC;
+    /* Badge tokens (light, AA+ contrast) */
+    --badge-accent-bg: #EEF0FF;
+    --badge-accent-text: #3730A3;
+    --badge-accent-border: #C7CBFE;
 
-    --badge-success-bg: #D1F2DD;
-    --badge-success-text: #0C4A26;
-    --badge-success-border: #75D49B;
+    --badge-neutral-bg: #F1F3F8;
+    --badge-neutral-text: #1E293B;
+    --badge-neutral-border: #D5DAE5;
 
-    --badge-warning-bg: #FEF0C7;
-    --badge-warning-text: #713F12;
-    --badge-warning-border: #FCD34D;
+    --badge-success-bg: #ECFDF5;
+    --badge-success-text: #065F46;
+    --badge-success-border: #A7F3D0;
 
-    --badge-danger-bg: #FEE2E2;
-    --badge-danger-text: #7F1D1D;
-    --badge-danger-border: #FCA5A5;
+    --badge-warning-bg: #FFFBEB;
+    --badge-warning-text: #92400E;
+    --badge-warning-border: #FDE68A;
 
-    --badge-info-bg: #DBEAFE;
-    --badge-info-text: #1E3A8A;
-    --badge-info-border: #93C5FD;
+    --badge-danger-bg: #FEF2F2;
+    --badge-danger-text: #991B1B;
+    --badge-danger-border: #FECACA;
+
+    --badge-info-bg: #ECFEFF;
+    --badge-info-text: #155E75;
+    --badge-info-border: #A5F3FC;
+
+    color-scheme: light;
   }
 
   body {
     background-color: var(--bg);
+    background-image: var(--bg-glow);
+    background-attachment: fixed;
     color: var(--text);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Let the body glow show through the app shell */
+  #root > div.min-h-screen {
+    background-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    letter-spacing: -0.015em;
+  }
+
+  /* Form controls: consistent modern focus ring */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--accent);
+  }
+
+  button {
+    transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+    transition-duration: 0.15s;
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ring);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-/* Universal High-Contrast Badge Classes */
-.badge-accent {
+@layer components {
+  /* Cards and panels pick up a soft elevation */
+  [class~="bg-[var(--surface)]"][class~="rounded-lg"],
+  [class~="bg-[var(--surface)]"][class~="rounded-xl"],
+  [class~="bg-[var(--surface)]"][class~="rounded-md"] {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Primary (accent-filled) buttons get a gradient and glow */
+  button[class~="bg-[var(--accent)]"] {
+    background-image: linear-gradient(135deg, var(--accent) 0%, color-mix(in srgb, var(--accent) 70%, var(--accent-2)) 100%);
+    box-shadow: var(--shadow-accent);
+  }
+  button[class~="bg-[var(--accent)]"]:not(:disabled):hover {
+    transform: translateY(-1px);
+  }
+  button[class~="bg-[var(--accent)]"]:not(:disabled):active {
+    transform: translateY(0);
+  }
+}
+
+/* Badges — rounded pills */
+.badge-accent,
+.badge-neutral,
+.badge-success,
+.badge-warning,
+.badge-danger,
+.badge-info {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
+  gap: 0.3rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  padding: 0.125rem 0.6rem;
+  border-radius: 9999px;
   border-width: 1px;
+  white-space: nowrap;
+}
+
+.badge-accent {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
   background-color: var(--badge-accent-bg);
   color: var(--badge-accent-text);
   border-color: var(--badge-accent-border);
 }
 
 .badge-neutral {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 600;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
-  border-width: 1px;
   background-color: var(--badge-neutral-bg);
   color: var(--badge-neutral-text);
   border-color: var(--badge-neutral-border);
 }
 
 .badge-success {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
-  border-width: 1px;
   background-color: var(--badge-success-bg);
   color: var(--badge-success-text);
   border-color: var(--badge-success-border);
 }
 
 .badge-warning {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
-  border-width: 1px;
   background-color: var(--badge-warning-bg);
   color: var(--badge-warning-text);
   border-color: var(--badge-warning-border);
 }
 
 .badge-danger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
-  border-width: 1px;
   background-color: var(--badge-danger-bg);
   color: var(--badge-danger-text);
   border-color: var(--badge-danger-border);
 }
 
 .badge-info {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  padding: 0.125rem 0.5rem;
-  border-radius: 0.25rem;
-  border-width: 1px;
   background-color: var(--badge-info-bg);
   color: var(--badge-info-text);
   border-color: var(--badge-info-border);
 }
 
+/* Headings: modern geometric sans instead of the old serif */
 .font-display {
-  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
 }
 
 .font-mono,
 .tabular-nums {
-  font-family: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+.text-gradient {
+  background-image: linear-gradient(120deg, var(--text) 10%, var(--accent) 65%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* Print Stylesheet for Professional Quotations */
@@ -205,6 +291,7 @@
   }
   html, body {
     background: #FFFFFF !important;
+    background-image: none !important;
     color: #111111 !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -237,16 +324,19 @@
 
 /* Scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: 4px;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-soft);
+  background-clip: padding-box;
 }

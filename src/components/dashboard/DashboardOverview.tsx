@@ -147,7 +147,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onOpenNewE
               const client = getClient(p.client_id);
 
               return (
-                <div key={p.id} className="p-3 bg-[var(--bg)] rounded border border-[var(--border)]">
+                <div key={p.id} className="p-3 bg-[var(--bg)] rounded-sm border border-[var(--border)]">
                   <div className="flex items-center justify-between text-xs mb-1">
                     <div className="font-medium text-[var(--text)] truncate max-w-sm">
                       {p.project_name}
@@ -249,7 +249,7 @@ export const DashboardOverview: React.FC<DashboardOverviewProps> = ({ onOpenNewE
           <div className="flex items-center gap-3">
             <button
               onClick={onOpenNewExpense}
-              className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded bg-[var(--accent)] text-[#1E1B18] transition-all"
+              className="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-sm bg-[var(--accent)] text-[var(--on-accent)] transition-all"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Record</span>

@@ -9,14 +9,14 @@ interface ViewToggleProps {
 
 export const ViewToggle: React.FC<ViewToggleProps> = ({ mode, onChange }) => {
   return (
-    <div className="inline-flex items-center border border-[var(--border)] rounded overflow-hidden bg-[var(--surface)] p-0.5">
+    <div className="inline-flex items-center border border-[var(--border)] rounded-sm overflow-hidden bg-[var(--surface)] p-0.5">
       <button
         type="button"
         onClick={() => onChange('grid')}
         title="Grid View"
-        className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded transition-colors ${
+        className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-sm transition-colors ${
           mode === 'grid'
-            ? 'bg-[var(--accent)] text-[#1E1B18] font-semibold'
+            ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
             : 'text-[var(--text-dim)] hover:text-[var(--text)]'
         }`}
       >
@@ -28,9 +28,9 @@ export const ViewToggle: React.FC<ViewToggleProps> = ({ mode, onChange }) => {
         type="button"
         onClick={() => onChange('list')}
         title="List / Table View"
-        className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded transition-colors ${
+        className={`flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-sm transition-colors ${
           mode === 'list'
-            ? 'bg-[var(--accent)] text-[#1E1B18] font-semibold'
+            ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
             : 'text-[var(--text-dim)] hover:text-[var(--text)]'
         }`}
       >

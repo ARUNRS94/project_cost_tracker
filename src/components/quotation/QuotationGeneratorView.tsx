@@ -668,12 +668,12 @@ export const QuotationGeneratorView: React.FC = () => {
         {/* Action Controls */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Mode Switcher */}
-          <div className="flex items-center border border-[var(--border)] rounded overflow-hidden bg-[var(--surface)] p-0.5">
+          <div className="flex items-center border border-[var(--border)] rounded-sm overflow-hidden bg-[var(--surface)] p-0.5">
             <button
               onClick={() => setActiveMode('editor')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm transition-colors cursor-pointer ${
                 activeMode === 'editor'
-                  ? 'bg-[var(--accent)] text-[#1E1B18] font-semibold'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
                   : 'text-[var(--text-dim)] hover:text-[var(--text)]'
               }`}
             >
@@ -682,9 +682,9 @@ export const QuotationGeneratorView: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveMode('preview')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded transition-colors cursor-pointer ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm transition-colors cursor-pointer ${
                 activeMode === 'preview'
-                  ? 'bg-[var(--accent)] text-[#1E1B18] font-semibold'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
                   : 'text-[var(--text-dim)] hover:text-[var(--text)]'
               }`}
             >
@@ -696,7 +696,7 @@ export const QuotationGeneratorView: React.FC = () => {
           {/* Field Selector Toggle Button */}
           <button
             onClick={() => setIsFieldConfigOpen(!isFieldConfigOpen)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm border transition-colors cursor-pointer ${
               isFieldConfigOpen
                 ? 'bg-[var(--surface-2)] text-[var(--accent)] border-[var(--accent)]'
                 : 'bg-[var(--surface)] text-[var(--text)] border-[var(--border)] hover:border-[var(--accent)]'
@@ -711,7 +711,7 @@ export const QuotationGeneratorView: React.FC = () => {
           <button
             onClick={handleExportQuotationCSV}
             title="Export Quotation Line Items to CSV"
-            className="p-2 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text)] transition-colors cursor-pointer"
+            className="p-2 rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text)] transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
           </button>
@@ -720,7 +720,7 @@ export const QuotationGeneratorView: React.FC = () => {
           <button
             onClick={handlePrint}
             title="Print quotation or save as PDF"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
             <Printer className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden sm:inline">Print / PDF</span>
@@ -729,7 +729,7 @@ export const QuotationGeneratorView: React.FC = () => {
           {/* Save Button */}
           <button
             onClick={handleSaveQuotation}
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all cursor-pointer shadow-xs"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Save Quotation</span>
@@ -738,7 +738,7 @@ export const QuotationGeneratorView: React.FC = () => {
       </div>
 
       {saveSuccessNotice && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded text-emerald-700 dark:text-emerald-300 text-xs font-mono flex items-center gap-2">
+        <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-sm text-emerald-700 dark:text-emerald-300 text-xs font-mono flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <span>Quotation {quotationNumber} saved successfully to Quotation Master!</span>
         </div>
@@ -758,7 +758,7 @@ export const QuotationGeneratorView: React.FC = () => {
             </div>
             <button
               onClick={() => setIsFieldConfigOpen(false)}
-              className="px-2.5 py-1 text-xs font-mono rounded bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] cursor-pointer"
+              className="px-2.5 py-1 text-xs font-mono rounded-sm bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] cursor-pointer"
             >
               Done
             </button>
@@ -771,7 +771,7 @@ export const QuotationGeneratorView: React.FC = () => {
                 <div
                   key={f.key}
                   onClick={() => toggleField(f.key)}
-                  className={`p-2.5 rounded border cursor-pointer select-none transition-all flex items-start gap-2.5 ${
+                  className={`p-2.5 rounded-sm border cursor-pointer select-none transition-all flex items-start gap-2.5 ${
                     isChecked
                       ? 'bg-[var(--surface-2)] border-[var(--accent)] text-[var(--text)]'
                       : 'bg-[var(--bg)] border-[var(--border)] text-[var(--text-dim)] hover:border-[var(--border-soft)]'
@@ -800,7 +800,7 @@ export const QuotationGeneratorView: React.FC = () => {
           <div className="bg-[var(--surface)] border border-[var(--border)] rounded-lg p-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-[var(--border-soft)] gap-2">
               <div className="flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-[var(--accent)] text-[#1E1B18] font-mono font-bold text-xs flex items-center justify-center">
+                <span className="w-6 h-6 rounded-full bg-[var(--accent)] text-[var(--on-accent)] font-mono font-bold text-xs flex items-center justify-center">
                   1
                 </span>
                 <h3 className="font-display text-base font-medium text-[var(--text)]">
@@ -816,7 +816,7 @@ export const QuotationGeneratorView: React.FC = () => {
                     const found = quotations.find((q) => q.id === id);
                     if (found) handleLoadQuotation(found);
                   }}
-                  className="text-xs bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded px-2.5 py-1.5 font-mono outline-none"
+                  className="text-xs bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-sm px-2.5 py-1.5 font-mono outline-none"
                 >
                   <option value="">Load Past Quotation...</option>
                   {quotations.map((q) => (
@@ -836,7 +836,7 @@ export const QuotationGeneratorView: React.FC = () => {
                     <Building className="w-4 h-4 text-[var(--accent)]" />
                     <span>Select Client *</span>
                   </label>
-                  <span className="badge-accent font-mono text-[10px] px-2 py-0.5 rounded font-medium">
+                  <span className="badge-accent font-mono text-[10px] px-2 py-0.5 rounded-sm font-medium">
                     {clients.length} Clients
                   </span>
                 </div>
@@ -844,7 +844,7 @@ export const QuotationGeneratorView: React.FC = () => {
                 <select
                   value={clientId || ''}
                   onChange={(e) => handleClientChange(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-medium focus:border-[var(--accent)] outline-none"
+                  className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-medium focus:border-[var(--accent)] outline-none"
                 >
                   {clients.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -876,20 +876,20 @@ export const QuotationGeneratorView: React.FC = () => {
                     <FolderKanban className="w-4 h-4 text-[var(--accent)]" />
                     <span>Select Project in this Client *</span>
                   </label>
-                  <span className="badge-accent font-mono text-[10px] px-2 py-0.5 rounded font-medium">
+                  <span className="badge-accent font-mono text-[10px] px-2 py-0.5 rounded-sm font-medium">
                     {availableProjects.length} Project{availableProjects.length !== 1 ? 's' : ''}
                   </span>
                 </div>
 
                 {availableProjects.length === 0 ? (
-                  <div className="p-3 bg-[var(--surface-2)]/50 rounded border border-dashed border-[var(--border)] text-xs text-[var(--text-dim)] text-center">
+                  <div className="p-3 bg-[var(--surface-2)]/50 rounded-sm border border-dashed border-[var(--border)] text-xs text-[var(--text-dim)] text-center">
                     No projects found under {clientName || 'this client'}.
                   </div>
                 ) : (
                   <select
                     value={projectId || ''}
                     onChange={(e) => handleProjectChange(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-medium focus:border-[var(--accent)] outline-none"
+                    className="w-full px-3 py-2 bg-[var(--surface)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-medium focus:border-[var(--accent)] outline-none"
                   >
                     {availableProjects.map((p) => (
                       <option key={p.id} value={p.id}>
@@ -903,7 +903,7 @@ export const QuotationGeneratorView: React.FC = () => {
                   <div className="space-y-1.5 pt-1 text-xs text-[var(--text-dim)]">
                     <div className="flex justify-between">
                       <span className="text-[10px] uppercase font-mono text-[var(--text-faint)]">Status:</span>
-                      <span className={`font-mono text-[10px] px-2 py-0.5 rounded font-semibold ${
+                      <span className={`font-mono text-[10px] px-2 py-0.5 rounded-sm font-semibold ${
                         activeProjectObj.status === 'Active'
                           ? 'badge-success'
                           : activeProjectObj.status === 'Planning'
@@ -937,7 +937,7 @@ export const QuotationGeneratorView: React.FC = () => {
                   type="text"
                   value={quotationNumber}
                   onChange={(e) => setQuotationNumber(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono"
+                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono"
                 />
               </div>
               <div>
@@ -946,7 +946,7 @@ export const QuotationGeneratorView: React.FC = () => {
                   type="date"
                   value={quotationDate}
                   onChange={(e) => setQuotationDate(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono"
+                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono"
                 />
               </div>
               <div>
@@ -955,7 +955,7 @@ export const QuotationGeneratorView: React.FC = () => {
                   type="date"
                   value={validUntil}
                   onChange={(e) => setValidUntil(e.target.value)}
-                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono"
+                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono"
                 />
               </div>
               <div>
@@ -963,7 +963,7 @@ export const QuotationGeneratorView: React.FC = () => {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as any)}
-                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono"
+                  className="w-full px-2.5 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono"
                 >
                   <option value="Draft">Draft</option>
                   <option value="Sent">Sent to Client</option>
@@ -979,13 +979,13 @@ export const QuotationGeneratorView: React.FC = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-[var(--border-soft)] gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-full bg-[var(--accent)] text-[#1E1B18] font-mono font-bold text-xs flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-full bg-[var(--accent)] text-[var(--on-accent)] font-mono font-bold text-xs flex items-center justify-center">
                     2
                   </span>
                   <h3 className="font-display text-base font-medium text-[var(--text)]">
                     Items in Selected Project
                   </h3>
-                  <span className="font-mono text-xs px-2.5 py-0.5 rounded font-medium badge-accent">
+                  <span className="font-mono text-xs px-2.5 py-0.5 rounded-sm font-medium badge-accent">
                     {availableItems.length} Available in {projectName || 'Project'}
                   </span>
                 </div>
@@ -1000,7 +1000,7 @@ export const QuotationGeneratorView: React.FC = () => {
                 {availableItems.length > 0 && (
                   <button
                     onClick={handleLoadAllProjectItems}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text)] border border-[var(--border)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text)] border border-[var(--border)] transition-colors cursor-pointer"
                     title="Populate all items tagged to this project into quotation"
                   >
                     <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
@@ -1016,7 +1016,7 @@ export const QuotationGeneratorView: React.FC = () => {
                       e.target.value = '';
                     }
                   }}
-                  className="px-3 py-1.5 text-xs bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded outline-none font-mono cursor-pointer"
+                  className="px-3 py-1.5 text-xs bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] rounded-sm outline-none font-mono cursor-pointer"
                   defaultValue=""
                 >
                   <option value="" disabled>
@@ -1032,7 +1032,7 @@ export const QuotationGeneratorView: React.FC = () => {
                 {/* Custom Work Item */}
                 <button
                   onClick={handleAddCustomItem}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-mono rounded bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
                 >
                   <Plus className="w-3 h-3 text-[var(--accent)]" />
                   <span>Custom Item</span>
@@ -1082,10 +1082,10 @@ export const QuotationGeneratorView: React.FC = () => {
                               <img
                                 src={item.reference_picture}
                                 alt="Ref"
-                                className="w-10 h-10 object-cover rounded border border-[var(--border)]"
+                                className="w-10 h-10 object-cover rounded-sm border border-[var(--border)]"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
+                              <div className="w-10 h-10 rounded-sm border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
                                 <ImageIcon className="w-3.5 h-3.5" />
                               </div>
                             )}
@@ -1098,10 +1098,10 @@ export const QuotationGeneratorView: React.FC = () => {
                               <img
                                 src={item.work_location_picture}
                                 alt="Location"
-                                className="w-10 h-10 object-cover rounded border border-[var(--border)]"
+                                className="w-10 h-10 object-cover rounded-sm border border-[var(--border)]"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
+                              <div className="w-10 h-10 rounded-sm border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
                                 <ImageIcon className="w-3.5 h-3.5" />
                               </div>
                             )}
@@ -1114,7 +1114,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               rows={2}
                               value={item.description}
                               onChange={(e) => handleUpdateLineItem(idx, 'description', e.target.value)}
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] resize-y focus:outline-none focus:border-[var(--accent)]"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] resize-y focus:outline-none focus:border-[var(--accent)]"
                             />
                           </td>
                         )}
@@ -1126,7 +1126,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               value={item.item_size || ''}
                               onChange={(e) => handleUpdateLineItem(idx, 'item_size', e.target.value)}
                               placeholder="Size..."
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono"
                             />
                           </td>
                         )}
@@ -1138,7 +1138,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               min="1"
                               value={item.quantity}
                               onChange={(e) => handleUpdateLineItem(idx, 'quantity', e.target.value)}
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono text-center"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono text-center"
                             />
                           </td>
                         )}
@@ -1149,7 +1149,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               type="text"
                               value={item.unit || 'Nos'}
                               onChange={(e) => handleUpdateLineItem(idx, 'unit', e.target.value)}
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] text-center font-mono"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] text-center font-mono"
                             />
                           </td>
                         )}
@@ -1161,7 +1161,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               min="0"
                               value={item.rate}
                               onChange={(e) => handleUpdateLineItem(idx, 'rate', e.target.value)}
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono text-right"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono text-right"
                             />
                           </td>
                         )}
@@ -1174,7 +1174,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               max="100"
                               value={item.discount_percent}
                               onChange={(e) => handleUpdateLineItem(idx, 'discount_percent', e.target.value)}
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono text-center"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono text-center"
                             />
                           </td>
                         )}
@@ -1187,7 +1187,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               max="28"
                               value={item.gst_percent}
                               onChange={(e) => handleUpdateLineItem(idx, 'gst_percent', e.target.value)}
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono text-center"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono text-center"
                             />
                           </td>
                         )}
@@ -1199,7 +1199,7 @@ export const QuotationGeneratorView: React.FC = () => {
                               value={item.remarks || ''}
                               onChange={(e) => handleUpdateLineItem(idx, 'remarks', e.target.value)}
                               placeholder="Notes..."
-                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)]"
+                              className="w-full px-2 py-1.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)]"
                             />
                           </td>
                         )}
@@ -1213,7 +1213,7 @@ export const QuotationGeneratorView: React.FC = () => {
                         <td className="py-2.5 px-3 text-center">
                           <button
                             onClick={() => handleRemoveLineItem(item.id)}
-                            className="p-1 text-[var(--text-faint)] hover:text-red-500 rounded transition-colors cursor-pointer"
+                            className="p-1 text-[var(--text-faint)] hover:text-red-500 rounded-sm transition-colors cursor-pointer"
                             title="Remove Line Item"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1241,7 +1241,7 @@ export const QuotationGeneratorView: React.FC = () => {
                     rows={2}
                     value={paymentTerms}
                     onChange={(e) => setPaymentTerms(e.target.value)}
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)]"
                   />
                 </div>
 
@@ -1251,7 +1251,7 @@ export const QuotationGeneratorView: React.FC = () => {
                     type="text"
                     value={bankDetails}
                     onChange={(e) => setBankDetails(e.target.value)}
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono"
                   />
                 </div>
 
@@ -1261,7 +1261,7 @@ export const QuotationGeneratorView: React.FC = () => {
                     rows={3}
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)]"
                   />
                 </div>
               </div>
@@ -1308,7 +1308,7 @@ export const QuotationGeneratorView: React.FC = () => {
                 </p>
                 <button
                   onClick={() => setActiveMode('preview')}
-                  className="w-full mt-4 py-2 px-3 rounded bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text)] border border-[var(--border)] text-xs font-mono transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="w-full mt-4 py-2 px-3 rounded-sm bg-[var(--surface-2)] hover:bg-[var(--border)] text-[var(--text)] border border-[var(--border)] text-xs font-mono transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>Preview Formatted Quotation</span>
@@ -1332,7 +1332,7 @@ export const QuotationGeneratorView: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setActiveMode('editor')}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5" />
                 <span>Return to Editor</span>
@@ -1341,7 +1341,7 @@ export const QuotationGeneratorView: React.FC = () => {
               <button
                 onClick={handleOpenPrintWindow}
                 title="Open clean printable document in new window"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
               >
                 <ExternalLink className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>Open in Clean Window</span>
@@ -1349,7 +1349,7 @@ export const QuotationGeneratorView: React.FC = () => {
 
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all cursor-pointer shadow-xs"
               >
                 <Printer className="w-3.5 h-3.5" />
                 <span>Print / Save as PDF</span>
@@ -1373,7 +1373,7 @@ export const QuotationGeneratorView: React.FC = () => {
             </div>
 
             <div className="text-right">
-              <span className="inline-block px-2.5 py-1 text-xs font-mono font-semibold bg-neutral-100 border border-neutral-300 rounded text-neutral-800">
+              <span className="inline-block px-2.5 py-1 text-xs font-mono font-semibold bg-neutral-100 border border-neutral-300 rounded-sm text-neutral-800">
                 {quotationNumber}
               </span>
               <div className="text-xs font-mono text-neutral-600 mt-2 space-y-0.5">
@@ -1442,7 +1442,7 @@ export const QuotationGeneratorView: React.FC = () => {
                           <img
                             src={item.reference_picture}
                             alt="Ref"
-                            className="w-12 h-12 object-cover rounded border border-neutral-300"
+                            className="w-12 h-12 object-cover rounded-sm border border-neutral-300"
                           />
                         )}
                       </td>
@@ -1453,7 +1453,7 @@ export const QuotationGeneratorView: React.FC = () => {
                           <img
                             src={item.work_location_picture}
                             alt="Site"
-                            className="w-12 h-12 object-cover rounded border border-neutral-300"
+                            className="w-12 h-12 object-cover rounded-sm border border-neutral-300"
                           />
                         )}
                       </td>
@@ -1530,7 +1530,7 @@ export const QuotationGeneratorView: React.FC = () => {
           </div>
 
           {/* Amount in Words */}
-          <div className="mt-4 p-3 bg-neutral-100 rounded text-xs font-mono text-neutral-800">
+          <div className="mt-4 p-3 bg-neutral-100 rounded-sm text-xs font-mono text-neutral-800">
             <span className="font-bold">Amount in Words: </span>
             {numberToIndianWords(grandTotal)}
           </div>
@@ -1546,7 +1546,7 @@ export const QuotationGeneratorView: React.FC = () => {
               <h5 className="font-bold uppercase tracking-wider text-[10px] text-neutral-500 mt-4 mb-1">
                 BANK TRANSFER DETAILS
               </h5>
-              <p className="font-mono text-neutral-800 bg-neutral-100 p-2 rounded text-[11px] leading-tight">
+              <p className="font-mono text-neutral-800 bg-neutral-100 p-2 rounded-sm text-[11px] leading-tight">
                 {bankDetails}
               </p>
             </div>

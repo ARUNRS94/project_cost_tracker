@@ -435,7 +435,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
         {/* Modal Top Header */}
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-[var(--border-soft)] bg-[var(--surface)]">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
+            <div className="w-8 h-8 rounded-sm bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] shrink-0">
               <Receipt className="w-4 h-4" />
             </div>
             <div>
@@ -444,7 +444,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                   {editingExpense ? 'Edit Expense Record' : 'Record Project Expense'}
                 </h3>
                 {!editingExpense && expenseItems.length > 0 && (
-                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[var(--accent)] text-[#1E1B18]">
+                  <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-sm bg-[var(--accent)] text-[var(--on-accent)]">
                     {expenseItems.length} Item{expenseItems.length !== 1 ? 's' : ''}
                   </span>
                 )}
@@ -458,7 +458,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded transition-colors cursor-pointer"
+            className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -467,7 +467,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="flex flex-col flex-1 overflow-hidden">
           {formError && (
-            <div className="mx-6 mt-4 p-3 bg-red-500/10 border border-red-500/30 text-red-500 rounded text-xs font-medium flex items-center justify-between">
+            <div className="mx-6 mt-4 p-3 bg-red-500/10 border border-red-500/30 text-red-500 rounded-sm text-xs font-medium flex items-center justify-between">
               <span>{formError}</span>
               <button
                 type="button"
@@ -506,7 +506,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                     required
                     value={selectedClientId}
                     onChange={(e) => handleClientChange(parseInt(e.target.value, 10))}
-                    className="w-full text-xs p-2.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
+                    className="w-full text-xs p-2.5 rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
                   >
                     {clients.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -527,7 +527,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                     2. Select Project Under Client *
                   </label>
                   {clientProjects.length === 0 ? (
-                    <div className="p-2.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono">
+                    <div className="p-2.5 rounded-sm bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono">
                       No projects found under {currentClient?.client_name}.
                     </div>
                   ) : (
@@ -535,7 +535,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       required
                       value={selectedProjectId}
                       onChange={(e) => handleProjectChange(parseInt(e.target.value, 10))}
-                      className="w-full text-xs p-2.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
+                      className="w-full text-xs p-2.5 rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
                     >
                       {clientProjects.map((p) => {
                         const price = p.pricing ?? Math.round((p.approved_budget || 0) * 1.35);
@@ -574,7 +574,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       required
                       value={singleEditData.expense_date}
                       onChange={(e) => handleSingleFieldChange('expense_date', e.target.value)}
-                      className="w-full text-xs font-mono p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                      className="w-full text-xs font-mono p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                     />
                   </div>
 
@@ -587,7 +587,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       onChange={(e) =>
                         handleSingleFieldChange('expense_category_id', parseInt(e.target.value, 10))
                       }
-                      className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                      className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                     >
                       {expenseCategories.map((c) => (
                         <option key={c.id} value={c.id}>
@@ -606,7 +606,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       onChange={(e) =>
                         handleSingleFieldChange('vendor_id', parseInt(e.target.value, 10))
                       }
-                      className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                      className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                     >
                       {vendors.map((v) => (
                         <option key={v.id} value={v.id}>
@@ -624,7 +624,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                     <select
                       value={singleEditData.project_item_id || ''}
                       onChange={(e) => handleSelectProjectItemForSingle(e.target.value)}
-                      className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--accent)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
+                      className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--accent)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
                     >
                       <option value="">General Project Cost / Non-Itemized</option>
                       {projectTaggedItems.length > 0 && (
@@ -658,12 +658,12 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                     value={singleEditData.description}
                     onChange={(e) => handleSingleFieldChange('description', e.target.value)}
                     placeholder="e.g. 4mm cast acrylic sheet cutting & transportation"
-                    className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
+                    className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
                   />
                 </div>
 
                 {/* Live Computation Strip */}
-                <div className="p-3 bg-[var(--bg)] rounded border border-[var(--border)] space-y-2">
+                <div className="p-3 bg-[var(--bg)] rounded-sm border border-[var(--border)] space-y-2">
                   <div className="flex items-center gap-1.5 text-xs text-[var(--accent)] font-medium">
                     <Calculator className="w-3.5 h-3.5" />
                     <span>Cost Computation (Quantity × Rate = Final Amount)</span>
@@ -678,7 +678,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                         onChange={(e) =>
                           handleSingleFieldChange('quantity', parseFloat(e.target.value) || 0)
                         }
-                        className="w-full text-xs font-mono p-1.5 rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
+                        className="w-full text-xs font-mono p-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
                       />
                     </div>
                     <div>
@@ -687,7 +687,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                         type="text"
                         value={singleEditData.unit ?? ''}
                         onChange={(e) => handleSingleFieldChange('unit', e.target.value)}
-                        className="w-full text-xs p-1.5 rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
+                        className="w-full text-xs p-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
                       />
                     </div>
                     <div>
@@ -701,7 +701,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                         onChange={(e) =>
                           handleSingleFieldChange('rate', parseFloat(e.target.value) || 0)
                         }
-                        className="w-full text-xs font-mono p-1.5 rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
+                        className="w-full text-xs font-mono p-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
                       />
                     </div>
                     <div>
@@ -716,7 +716,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                         onChange={(e) =>
                           handleSingleFieldChange('amount', parseFloat(e.target.value) || 0)
                         }
-                        className="w-full text-xs font-mono font-bold p-1.5 rounded border border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)] outline-none"
+                        className="w-full text-xs font-mono font-bold p-1.5 rounded-sm border border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)] outline-none"
                       />
                     </div>
                   </div>
@@ -731,7 +731,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       onChange={(e) =>
                         handleSingleFieldChange('payment_status', e.target.value as PaymentStatus)
                       }
-                      className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                      className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                     >
                       <option value="Paid">Paid</option>
                       <option value="Unpaid">Unpaid</option>
@@ -745,7 +745,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       onChange={(e) =>
                         handleSingleFieldChange('payment_mode', e.target.value as PaymentMode)
                       }
-                      className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                      className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                     >
                       <option value="Bank">Bank / NEFT / RTGS</option>
                       <option value="UPI">UPI / QR Code</option>
@@ -758,7 +758,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       type="text"
                       value={singleEditData.reference_number}
                       onChange={(e) => handleSingleFieldChange('reference_number', e.target.value)}
-                      className="w-full text-xs font-mono p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                      className="w-full text-xs font-mono p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                     />
                   </div>
                 </div>
@@ -774,9 +774,9 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                       value={singleEditData.attachment}
                       onChange={(e) => handleSingleFieldChange('attachment', e.target.value)}
                       placeholder="https://... image link or upload photo"
-                      className="flex-1 text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                      className="flex-1 text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                     />
-                    <label className="px-3 py-2 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-medium rounded cursor-pointer transition-colors shrink-0">
+                    <label className="px-3 py-2 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-medium rounded-sm cursor-pointer transition-colors shrink-0">
                       Upload
                       <input
                         type="file"
@@ -825,7 +825,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                         type="button"
                         onClick={handleAddAllTaggedItems}
                         title="Add draft rows for all items tagged to this project"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--accent)]/40 hover:bg-[var(--accent)]/10 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--accent)]/40 hover:bg-[var(--accent)]/10 transition-colors cursor-pointer"
                       >
                         <Sparkles className="w-3.5 h-3.5" />
                         <span>Populate All Project Items ({projectTaggedItems.length})</span>
@@ -835,7 +835,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                     <button
                       type="button"
                       onClick={handleAddItem}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded bg-[var(--accent)] text-[#1E1B18] hover:opacity-90 transition-all cursor-pointer shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90 transition-all cursor-pointer shadow-xs"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Expense Item</span>
@@ -858,7 +858,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                         {/* Row Header with Item Number, Tagged Badge, Duplicate & Delete */}
                         <div className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-soft)]">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--accent)]">
+                            <span className="font-mono text-xs font-bold px-2.5 py-0.5 rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--accent)]">
                               Item #{index + 1}
                             </span>
                             <span className="text-xs font-semibold text-[var(--text)]">
@@ -882,7 +882,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                               type="button"
                               onClick={() => handleDuplicateItem(item)}
                               title="Duplicate this expense entry"
-                              className="inline-flex items-center gap-1 p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded transition-colors text-xs cursor-pointer"
+                              className="inline-flex items-center gap-1 p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm transition-colors text-xs cursor-pointer"
                             >
                               <Copy className="w-3.5 h-3.5" />
                               <span className="hidden sm:inline text-[11px] font-mono">Duplicate</span>
@@ -893,7 +893,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                 type="button"
                                 onClick={() => handleRemoveItem(item.id)}
                                 title="Remove this item"
-                                className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded transition-colors cursor-pointer"
+                                className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded-sm transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -915,7 +915,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                 onChange={(e) =>
                                   handleSelectProjectItemForDraft(e.target.value, item.id)
                                 }
-                                className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--accent)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
+                                className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--accent)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
                               >
                                 <option value="">General Project Cost / Non-Itemized</option>
                                 {projectTaggedItems.length > 0 && (
@@ -951,7 +951,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                     })
                                   }
                                   title="View Item Photo"
-                                  className="w-8 h-8 rounded border border-[var(--border)] overflow-hidden shrink-0 cursor-pointer"
+                                  className="w-8 h-8 rounded-sm border border-[var(--border)] overflow-hidden shrink-0 cursor-pointer"
                                 >
                                   <img
                                     src={taggedProjectItem.reference_picture}
@@ -976,7 +976,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                   expense_category_id: parseInt(e.target.value, 10),
                                 })
                               }
-                              className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                              className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                             >
                               {expenseCategories.map((c) => (
                                 <option key={c.id} value={c.id}>
@@ -997,7 +997,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                               onChange={(e) =>
                                 handleUpdateItem(item.id, { vendor_id: parseInt(e.target.value, 10) })
                               }
-                              className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                              className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                             >
                               {vendors.map((v) => (
                                 <option key={v.id} value={v.id}>
@@ -1020,7 +1020,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                               value={item.description}
                               onChange={(e) => handleUpdateItem(item.id, { description: e.target.value })}
                               placeholder="e.g. 3D Acrylic Lettering Face Fabrication & LED wiring"
-                              className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
+                              className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
                             />
                           </div>
 
@@ -1033,13 +1033,13 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                               required
                               value={item.expense_date}
                               onChange={(e) => handleUpdateItem(item.id, { expense_date: e.target.value })}
-                              className="w-full text-xs font-mono p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                              className="w-full text-xs font-mono p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                             />
                           </div>
                         </div>
 
                         {/* Row 3: Computation Matrix (Qty x Unit x Rate = Amount) */}
-                        <div className="p-3 bg-[var(--bg)] rounded border border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <div className="p-3 bg-[var(--bg)] rounded-sm border border-[var(--border)] grid grid-cols-2 sm:grid-cols-4 gap-2">
                           <div>
                             <label className="block text-[10px] text-[var(--text-faint)] mb-0.5">
                               Quantity
@@ -1053,7 +1053,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                   quantity: parseFloat(e.target.value) || 0,
                                 })
                               }
-                              className="w-full text-xs font-mono p-1.5 rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
+                              className="w-full text-xs font-mono p-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
                             />
                           </div>
                           <div>
@@ -1065,7 +1065,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                               value={item.unit}
                               onChange={(e) => handleUpdateItem(item.id, { unit: e.target.value })}
                               placeholder="Nos, Rft, Sqft"
-                              className="w-full text-xs p-1.5 rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
+                              className="w-full text-xs p-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
                             />
                           </div>
                           <div>
@@ -1081,7 +1081,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                   rate: parseFloat(e.target.value) || 0,
                                 })
                               }
-                              className="w-full text-xs font-mono p-1.5 rounded border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
+                              className="w-full text-xs font-mono p-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] outline-none"
                             />
                           </div>
                           <div>
@@ -1098,7 +1098,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                   amount: parseFloat(e.target.value) || 0,
                                 })
                               }
-                              className="w-full text-xs font-mono font-bold p-1.5 rounded border border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)] outline-none"
+                              className="w-full text-xs font-mono font-bold p-1.5 rounded-sm border border-[var(--accent)] bg-[var(--surface)] text-[var(--accent)] outline-none"
                             />
                           </div>
                         </div>
@@ -1116,7 +1116,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                   payment_status: e.target.value as PaymentStatus,
                                 })
                               }
-                              className="w-full text-xs p-1.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                              className="w-full text-xs p-1.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                             >
                               <option value="Paid">Paid</option>
                               <option value="Unpaid">Unpaid</option>
@@ -1134,7 +1134,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                   payment_mode: e.target.value as PaymentMode,
                                 })
                               }
-                              className="w-full text-xs p-1.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                              className="w-full text-xs p-1.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                             >
                               <option value="Bank">Bank / NEFT / RTGS</option>
                               <option value="UPI">UPI / QR Code</option>
@@ -1152,7 +1152,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                 handleUpdateItem(item.id, { reference_number: e.target.value })
                               }
                               placeholder="INV-9921 or UTR..."
-                              className="w-full text-xs font-mono p-1.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                              className="w-full text-xs font-mono p-1.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                             />
                           </div>
                         </div>
@@ -1171,9 +1171,9 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                   handleUpdateItem(item.id, { attachment: e.target.value })
                                 }
                                 placeholder="Image link or upload photo"
-                                className="flex-1 text-xs p-1.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                                className="flex-1 text-xs p-1.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                               />
-                              <label className="px-2.5 py-1.5 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-mono rounded cursor-pointer transition-colors shrink-0">
+                              <label className="px-2.5 py-1.5 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-mono rounded-sm cursor-pointer transition-colors shrink-0">
                                 Upload
                                 <input
                                   type="file"
@@ -1199,7 +1199,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                                 <img
                                   src={item.attachment}
                                   alt="Receipt"
-                                  className="w-8 h-8 object-cover rounded border border-[var(--border)]"
+                                  className="w-8 h-8 object-cover rounded-sm border border-[var(--border)]"
                                 />
                                 <span className="text-[10px] text-green-500 font-mono">Attachment loaded</span>
                               </div>
@@ -1215,7 +1215,7 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
                               value={item.remarks}
                               onChange={(e) => handleUpdateItem(item.id, { remarks: e.target.value })}
                               placeholder="Optional site inspection notes, verification..."
-                              className="w-full text-xs p-1.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                              className="w-full text-xs p-1.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                             />
                           </div>
                         </div>
@@ -1251,13 +1251,13 @@ export const ExpenseModal: React.FC<ExpenseModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-mono rounded border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-mono rounded-sm border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] shadow-xs transition-opacity cursor-pointer"
+                className="px-5 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] shadow-xs transition-opacity cursor-pointer"
               >
                 {editingExpense
                   ? 'Update Expense'

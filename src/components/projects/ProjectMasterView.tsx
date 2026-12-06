@@ -326,12 +326,12 @@ export const ProjectMasterView: React.FC = () => {
 
         {/* View mode toggle & New Project button */}
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex p-1 rounded bg-[var(--surface)] border border-[var(--border)] text-xs font-mono">
+          <div className="inline-flex p-1 rounded-sm bg-[var(--surface)] border border-[var(--border)] text-xs font-mono">
             <button
               onClick={() => setActiveTabMode('workspace')}
-              className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-sm transition-all cursor-pointer ${
                 activeTabMode === 'workspace'
-                  ? 'bg-[var(--accent)] text-[#1E1B18] font-bold shadow-xs'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold shadow-xs'
                   : 'text-[var(--text-dim)] hover:text-[var(--text)]'
               }`}
             >
@@ -339,9 +339,9 @@ export const ProjectMasterView: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTabMode('directory')}
-              className={`px-3 py-1.5 rounded transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-sm transition-all cursor-pointer ${
                 activeTabMode === 'directory'
-                  ? 'bg-[var(--accent)] text-[#1E1B18] font-bold shadow-xs'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold shadow-xs'
                   : 'text-[var(--text-dim)] hover:text-[var(--text)]'
               }`}
             >
@@ -351,7 +351,7 @@ export const ProjectMasterView: React.FC = () => {
 
           <button
             onClick={handleOpenCreateProject}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Project</span>
@@ -373,7 +373,7 @@ export const ProjectMasterView: React.FC = () => {
               <select
                 value={selectedProjectId}
                 onChange={(e) => setSelectedProjectId(parseInt(e.target.value, 10))}
-                className="w-full min-w-0 flex-1 p-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--text)] focus:border-[var(--accent)] outline-none truncate cursor-pointer"
+                className="w-full min-w-0 flex-1 p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-xs sm:text-sm font-medium text-[var(--text)] focus:border-[var(--accent)] outline-none truncate cursor-pointer"
               >
                 {projects.map((p) => {
                   const cl = getClient(p.client_id);
@@ -392,7 +392,7 @@ export const ProjectMasterView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => handleOpenEditProject(currentProject)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded-sm bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Edit2 className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>Edit Project</span>
@@ -401,7 +401,7 @@ export const ProjectMasterView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsExpenseModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded bg-[var(--accent)] text-[#1E1B18] font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-xs shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded-sm bg-[var(--accent)] text-[var(--on-accent)] font-semibold hover:opacity-90 transition-opacity cursor-pointer shadow-xs shrink-0 whitespace-nowrap"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Expense</span>
@@ -411,7 +411,7 @@ export const ProjectMasterView: React.FC = () => {
                 type="button"
                 onClick={handleExportProjectScopeCSV}
                 title="Download Project Items Scope CSV"
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded-sm bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
               >
                 <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
                 <span>Export Scope CSV</span>
@@ -454,7 +454,7 @@ export const ProjectMasterView: React.FC = () => {
 
                 {/* Client Info Pill */}
                 {currentClient && (
-                  <div className="p-3 rounded bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="p-3 rounded-sm bg-[var(--bg)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs">
                     <div className="flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-[var(--accent)]" />
                       <div>
@@ -494,7 +494,7 @@ export const ProjectMasterView: React.FC = () => {
                   </span>
 
                   {/* 1. PROJECT PRICING */}
-                  <div className="p-3 rounded bg-[var(--surface)] border border-[var(--accent)]/40 shadow-xs">
+                  <div className="p-3 rounded-sm bg-[var(--surface)] border border-[var(--accent)]/40 shadow-xs">
                     <div className="flex items-center gap-1.5">
                       <DollarSign className="w-4 h-4 text-[var(--accent)]" />
                       <span className="text-xs font-mono font-semibold text-[var(--text)]">
@@ -508,14 +508,14 @@ export const ProjectMasterView: React.FC = () => {
 
                   {/* 2. Approved Budget & Spent */}
                   <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                    <div className="p-2.5 rounded bg-[var(--bg)] border border-[var(--border)]">
+                    <div className="p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)]">
                       <span className="text-[10px] text-[var(--text-faint)] block">Approved Budget</span>
                       <span className="font-bold text-[var(--text)]">
                         {currency} {projectBudget.toLocaleString('en-IN')}
                       </span>
                     </div>
 
-                    <div className="p-2.5 rounded bg-[var(--bg)] border border-[var(--border)]">
+                    <div className="p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)]">
                       <span className="text-[10px] text-[var(--text-faint)] block">Actual Spent</span>
                       <span className="font-bold text-red-500 dark:text-red-400">
                         {currency} {projectSpent.toLocaleString('en-IN')}
@@ -524,7 +524,7 @@ export const ProjectMasterView: React.FC = () => {
                   </div>
 
                   {/* 3. Gross Margin / Profitability */}
-                  <div className="p-2.5 rounded bg-[var(--bg)] border border-[var(--border)] flex items-center justify-between">
+                  <div className="p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] flex items-center justify-between">
                     <div>
                       <span className="text-[10px] font-mono text-[var(--text-faint)] block">
                         Estimated Margin (Pricing - Spent)
@@ -533,7 +533,7 @@ export const ProjectMasterView: React.FC = () => {
                         {currency} {grossProfitMargin.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded border ${grossProfitMargin >= 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/30' : 'bg-red-50 text-red-700 border-red-300 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/30'}`}>
+                    <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded-sm border ${grossProfitMargin >= 0 ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/30' : 'bg-red-50 text-red-700 border-red-300 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/30'}`}>
                       {grossProfitPct.toFixed(1)}% Margin
                     </span>
                   </div>
@@ -585,7 +585,7 @@ export const ProjectMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleOpenAddItem}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] shadow-xs transition-all cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] shadow-xs transition-all cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Add New Item to Project</span>
@@ -594,7 +594,7 @@ export const ProjectMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsTagCatalogModalOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono rounded-sm bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
                 >
                   <Tag className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>Tag Existing Catalog Item</span>
@@ -619,7 +619,7 @@ export const ProjectMasterView: React.FC = () => {
                 <div className="pt-2 flex justify-center gap-2">
                   <button
                     onClick={handleOpenAddItem}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] text-[#1E1B18] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] text-[var(--on-accent)] cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Create First Item</span>
@@ -673,7 +673,7 @@ export const ProjectMasterView: React.FC = () => {
                                     url: item.reference_picture,
                                   })
                                 }
-                                className="relative group/pic inline-block rounded border border-[var(--border)] overflow-hidden cursor-pointer"
+                                className="relative group/pic inline-block rounded-sm border border-[var(--border)] overflow-hidden cursor-pointer"
                                 title="Click to view reference image"
                               >
                                 <img
@@ -686,7 +686,7 @@ export const ProjectMasterView: React.FC = () => {
                                 </div>
                               </button>
                             ) : (
-                              <div className="w-10 h-10 rounded border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)] mx-auto">
+                              <div className="w-10 h-10 rounded-sm border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)] mx-auto">
                                 <ImageIcon className="w-3.5 h-3.5 opacity-50" />
                               </div>
                             )}
@@ -705,7 +705,7 @@ export const ProjectMasterView: React.FC = () => {
                                     url: item.work_location_picture,
                                   })
                                 }
-                                className="relative group/pic inline-block rounded border border-[var(--border)] overflow-hidden cursor-pointer"
+                                className="relative group/pic inline-block rounded-sm border border-[var(--border)] overflow-hidden cursor-pointer"
                                 title="Click to view site work location"
                               >
                                 <img
@@ -718,7 +718,7 @@ export const ProjectMasterView: React.FC = () => {
                                 </div>
                               </button>
                             ) : (
-                              <div className="w-10 h-10 rounded border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)] mx-auto">
+                              <div className="w-10 h-10 rounded-sm border border-dashed border-[var(--border)] flex items-center justify-center text-[var(--text-faint)] mx-auto">
                                 <ImageIcon className="w-3.5 h-3.5 opacity-50" />
                               </div>
                             )}
@@ -792,14 +792,14 @@ export const ProjectMasterView: React.FC = () => {
                               <button
                                 onClick={() => handleOpenEditItem(item)}
                                 title="Edit item specifications"
-                                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] hover:bg-[var(--surface)] rounded transition-colors cursor-pointer"
+                                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] hover:bg-[var(--surface)] rounded-sm transition-colors cursor-pointer"
                               >
                                 <Edit2 className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={() => handleUnlinkItemFromProject(item)}
                                 title="Unlink from this project (convert to general catalog)"
-                                className="p-1.5 text-[var(--text-faint)] hover:text-amber-400 hover:bg-[var(--surface)] rounded transition-colors cursor-pointer"
+                                className="p-1.5 text-[var(--text-faint)] hover:text-amber-400 hover:bg-[var(--surface)] rounded-sm transition-colors cursor-pointer"
                               >
                                 <Unlink className="w-3.5 h-3.5" />
                               </button>
@@ -810,7 +810,7 @@ export const ProjectMasterView: React.FC = () => {
                                   }
                                 }}
                                 title="Delete item completely"
-                                className="p-1.5 text-[var(--text-faint)] hover:text-red-400 hover:bg-[var(--surface)] rounded transition-colors cursor-pointer"
+                                className="p-1.5 text-[var(--text-faint)] hover:text-red-400 hover:bg-[var(--surface)] rounded-sm transition-colors cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -857,7 +857,7 @@ export const ProjectMasterView: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsExpenseModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded bg-[var(--accent)] text-[#1E1B18] hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Record New Expense</span>
@@ -965,20 +965,20 @@ export const ProjectMasterView: React.FC = () => {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Search projects by name, client, description..."
-                className="w-full text-xs pl-9 pr-3 py-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
+                className="w-full text-xs pl-9 pr-3 py-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
               />
             </div>
 
             <div className="flex items-center gap-2.5">
               {/* Status filter toggle */}
-              <div className="flex items-center border border-[var(--border)] rounded overflow-hidden">
+              <div className="flex items-center border border-[var(--border)] rounded-sm overflow-hidden">
                 {(['all', 'Planning', 'Active', 'Completed'] as const).map((st) => (
                   <button
                     key={st}
                     onClick={() => setStatusFilter(st)}
                     className={`px-3 py-1.5 text-xs font-mono transition-colors cursor-pointer ${
                       statusFilter === st
-                        ? 'bg-[var(--accent)] text-[#1E1B18] font-bold'
+                        ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold'
                         : 'bg-[var(--bg)] text-[var(--text-dim)] hover:text-[var(--text)]'
                     }`}
                   >
@@ -1035,7 +1035,7 @@ export const ProjectMasterView: React.FC = () => {
                         <div className="flex items-center gap-1">
                           <button
                             onClick={() => handleOpenEditProject(project)}
-                            className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded cursor-pointer"
+                            className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm cursor-pointer"
                             title="Edit Project"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -1046,7 +1046,7 @@ export const ProjectMasterView: React.FC = () => {
                                 deleteProject(project.id);
                               }
                             }}
-                            className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded cursor-pointer"
+                            className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded-sm cursor-pointer"
                             title="Delete Project"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -1060,13 +1060,13 @@ export const ProjectMasterView: React.FC = () => {
 
                       {/* Pricing, Budget & Scope Pills */}
                       <div className="grid grid-cols-2 gap-2 mt-4 text-xs font-mono">
-                        <div className="p-2 rounded bg-[var(--surface-2)]/50 border border-[var(--border)]">
+                        <div className="p-2 rounded-sm bg-[var(--surface-2)]/50 border border-[var(--border)]">
                           <span className="text-[10px] text-[var(--text-faint)] block uppercase">Pricing</span>
                           <span className="font-bold text-[var(--accent)]">
                             {currency} {pricing.toLocaleString('en-IN')}
                           </span>
                         </div>
-                        <div className="p-2 rounded bg-[var(--surface-2)]/50 border border-[var(--border)]">
+                        <div className="p-2 rounded-sm bg-[var(--surface-2)]/50 border border-[var(--border)]">
                           <span className="text-[10px] text-[var(--text-faint)] block uppercase">Scope Items</span>
                           <span className="font-bold text-[var(--text)]">
                             {taggedCount} tagged items
@@ -1113,7 +1113,7 @@ export const ProjectMasterView: React.FC = () => {
                         setSelectedProjectId(project.id);
                         setActiveTabMode('workspace');
                       }}
-                      className="w-full py-2 px-3 text-xs font-mono font-semibold rounded bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-[#1E1B18] text-[var(--text)] border border-[var(--border)] hover:border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full py-2 px-3 text-xs font-mono font-semibold rounded-sm bg-[var(--surface-2)] hover:bg-[var(--accent)] hover:text-[var(--on-accent)] text-[var(--text)] border border-[var(--border)] hover:border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Open Project Items Workspace</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -1235,7 +1235,7 @@ export const ProjectMasterView: React.FC = () => {
               </h3>
               <button
                 onClick={() => setIsProjectModalOpen(false)}
-                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded cursor-pointer"
+                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1255,7 +1255,7 @@ export const ProjectMasterView: React.FC = () => {
                     setProjectFormData({ ...projectFormData, project_name: e.target.value })
                   }
                   placeholder="e.g. Airport Terminal Monolith Totem Signage"
-                  className="w-full text-xs p-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                  className="w-full text-xs p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                 />
               </div>
 
@@ -1273,7 +1273,7 @@ export const ProjectMasterView: React.FC = () => {
                       client_id: parseInt(e.target.value, 10),
                     })
                   }
-                  className="w-full text-xs p-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                  className="w-full text-xs p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                 >
                   {clients.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -1284,7 +1284,7 @@ export const ProjectMasterView: React.FC = () => {
               </div>
 
               {/* PRICING & APPROVED BUDGET ROW */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded bg-[var(--bg)] border border-[var(--border)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-sm bg-[var(--bg)] border border-[var(--border)]">
                 <div>
                   <label className="block text-xs font-mono font-semibold text-[var(--accent)] mb-1">
                     Pricing (₹) *
@@ -1302,7 +1302,7 @@ export const ProjectMasterView: React.FC = () => {
                       })
                     }
                     placeholder="Contract quote price"
-                    className="w-full text-xs font-mono font-bold p-2 rounded bg-[var(--surface)] border border-[var(--accent)] text-[var(--accent)] focus:outline-none"
+                    className="w-full text-xs font-mono font-bold p-2 rounded-sm bg-[var(--surface)] border border-[var(--accent)] text-[var(--accent)] focus:outline-none"
                   />
                   <span className="text-[10px] text-[var(--text-faint)] mt-0.5 block">
                     Contracted quote to client
@@ -1326,7 +1326,7 @@ export const ProjectMasterView: React.FC = () => {
                       })
                     }
                     placeholder="Allocated cost budget"
-                    className="w-full text-xs font-mono p-2 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                    className="w-full text-xs font-mono p-2 rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                   />
                   <span className="text-[10px] text-[var(--text-faint)] mt-0.5 block">
                     Max expense spend limit
@@ -1346,7 +1346,7 @@ export const ProjectMasterView: React.FC = () => {
                     onChange={(e) =>
                       setProjectFormData({ ...projectFormData, start_date: e.target.value })
                     }
-                    className="w-full text-xs font-mono p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                    className="w-full text-xs font-mono p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                   />
                 </div>
                 <div>
@@ -1359,7 +1359,7 @@ export const ProjectMasterView: React.FC = () => {
                     onChange={(e) =>
                       setProjectFormData({ ...projectFormData, end_date: e.target.value })
                     }
-                    className="w-full text-xs font-mono p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                    className="w-full text-xs font-mono p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                   />
                 </div>
               </div>
@@ -1377,7 +1377,7 @@ export const ProjectMasterView: React.FC = () => {
                       status: e.target.value as ProjectStatus,
                     })
                   }
-                  className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                  className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                 >
                   <option value="Planning">Planning</option>
                   <option value="Active">Active</option>
@@ -1397,7 +1397,7 @@ export const ProjectMasterView: React.FC = () => {
                     setProjectFormData({ ...projectFormData, description: e.target.value })
                   }
                   placeholder="Design details, specifications, structural requirements, site address..."
-                  className="w-full text-xs p-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none resize-none"
+                  className="w-full text-xs p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none resize-none"
                 />
               </div>
 
@@ -1406,13 +1406,13 @@ export const ProjectMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsProjectModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono rounded border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] cursor-pointer"
+                  className="px-4 py-2 text-xs font-mono rounded-sm border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] text-[#1E1B18] hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
                 >
                   {editingProject ? 'Save Changes' : 'Create Project'}
                 </button>
@@ -1439,7 +1439,7 @@ export const ProjectMasterView: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsAddItemModalOpen(false)}
-                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded cursor-pointer"
+                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1457,7 +1457,7 @@ export const ProjectMasterView: React.FC = () => {
                   value={itemFormData.item_name}
                   onChange={(e) => setItemFormData({ ...itemFormData, item_name: e.target.value })}
                   placeholder="e.g. 3D Acrylic Channel Letter Glow Sign"
-                  className="w-full text-xs p-2.5 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
+                  className="w-full text-xs p-2.5 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-medium"
                 />
               </div>
 
@@ -1476,7 +1476,7 @@ export const ProjectMasterView: React.FC = () => {
                         item_type_id: parseInt(e.target.value, 10),
                       })
                     }
-                    className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                    className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                   >
                     {itemTypes.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -1495,7 +1495,7 @@ export const ProjectMasterView: React.FC = () => {
                     value={itemFormData.item_size}
                     onChange={(e) => setItemFormData({ ...itemFormData, item_size: e.target.value })}
                     placeholder="e.g. 18ft x 3.5ft or 4ft x 8ft"
-                    className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-mono"
+                    className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none font-mono"
                   />
                 </div>
               </div>
@@ -1518,7 +1518,7 @@ export const ProjectMasterView: React.FC = () => {
                         default_rate: parseFloat(e.target.value) || 0,
                       })
                     }
-                    className="w-full text-xs font-mono font-bold p-2 rounded bg-[var(--bg)] border border-[var(--accent)] text-[var(--accent)] focus:outline-none"
+                    className="w-full text-xs font-mono font-bold p-2 rounded-sm bg-[var(--bg)] border border-[var(--accent)] text-[var(--accent)] focus:outline-none"
                   />
                 </div>
 
@@ -1534,7 +1534,7 @@ export const ProjectMasterView: React.FC = () => {
                         status: e.target.value as StatusActiveInactive,
                       })
                     }
-                    className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                    className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                   >
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
@@ -1555,9 +1555,9 @@ export const ProjectMasterView: React.FC = () => {
                       setItemFormData({ ...itemFormData, reference_picture: e.target.value })
                     }
                     placeholder="https://... image link or upload photo"
-                    className="flex-1 text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                    className="flex-1 text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                   />
-                  <label className="px-3 py-2 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-mono rounded cursor-pointer transition-colors shrink-0">
+                  <label className="px-3 py-2 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-mono rounded-sm cursor-pointer transition-colors shrink-0">
                     Upload
                     <input
                       type="file"
@@ -1584,7 +1584,7 @@ export const ProjectMasterView: React.FC = () => {
                     <img
                       src={itemFormData.reference_picture}
                       alt="Ref"
-                      className="w-12 h-12 object-cover rounded border border-[var(--border)]"
+                      className="w-12 h-12 object-cover rounded-sm border border-[var(--border)]"
                     />
                     <span className="text-[11px] text-green-500 font-mono">Reference photo loaded</span>
                   </div>
@@ -1604,9 +1604,9 @@ export const ProjectMasterView: React.FC = () => {
                       setItemFormData({ ...itemFormData, work_location_picture: e.target.value })
                     }
                     placeholder="https://... installation location on building"
-                    className="flex-1 text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
+                    className="flex-1 text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] outline-none"
                   />
-                  <label className="px-3 py-2 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-mono rounded cursor-pointer transition-colors shrink-0">
+                  <label className="px-3 py-2 border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text-dim)] hover:text-[var(--text)] text-xs font-mono rounded-sm cursor-pointer transition-colors shrink-0">
                     Upload
                     <input
                       type="file"
@@ -1633,7 +1633,7 @@ export const ProjectMasterView: React.FC = () => {
                     <img
                       src={itemFormData.work_location_picture}
                       alt="Site"
-                      className="w-12 h-12 object-cover rounded border border-[var(--border)]"
+                      className="w-12 h-12 object-cover rounded-sm border border-[var(--border)]"
                     />
                     <span className="text-[11px] text-green-500 font-mono">Site location photo loaded</span>
                   </div>
@@ -1650,7 +1650,7 @@ export const ProjectMasterView: React.FC = () => {
                   value={itemFormData.description}
                   onChange={(e) => setItemFormData({ ...itemFormData, description: e.target.value })}
                   placeholder="Material grade, LED model, acrylic return thickness, waterproofing..."
-                  className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none resize-none"
+                  className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none resize-none"
                 />
               </div>
 
@@ -1664,7 +1664,7 @@ export const ProjectMasterView: React.FC = () => {
                   value={itemFormData.remark}
                   onChange={(e) => setItemFormData({ ...itemFormData, remark: e.target.value })}
                   placeholder="e.g. Scissor lift required, night work permission needed..."
-                  className="w-full text-xs p-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
+                  className="w-full text-xs p-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] focus:border-[var(--accent)] outline-none"
                 />
               </div>
 
@@ -1673,13 +1673,13 @@ export const ProjectMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAddItemModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono rounded border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] cursor-pointer"
+                  className="px-4 py-2 text-xs font-mono rounded-sm border border-[var(--border)] hover:border-[var(--accent)] text-[var(--text)] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] text-[#1E1B18] hover:opacity-90 cursor-pointer shadow-xs"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] text-[var(--on-accent)] hover:opacity-90 cursor-pointer shadow-xs"
                 >
                   {editingItem ? 'Update Project Item' : 'Add to Project Scope'}
                 </button>
@@ -1706,7 +1706,7 @@ export const ProjectMasterView: React.FC = () => {
               </div>
               <button
                 onClick={() => setIsTagCatalogModalOpen(false)}
-                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded cursor-pointer"
+                className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1733,17 +1733,17 @@ export const ProjectMasterView: React.FC = () => {
                       return (
                         <div
                           key={item.id}
-                          className="p-3 rounded bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition-all flex items-center justify-between gap-3"
+                          className="p-3 rounded-sm bg-[var(--bg)] border border-[var(--border)] hover:border-[var(--accent)] transition-all flex items-center justify-between gap-3"
                         >
                           <div className="flex items-center gap-3">
                             {item.reference_picture ? (
                               <img
                                 src={item.reference_picture}
                                 alt={item.item_name}
-                                className="w-10 h-10 object-cover rounded border border-[var(--border)]"
+                                className="w-10 h-10 object-cover rounded-sm border border-[var(--border)]"
                               />
                             ) : (
-                              <div className="w-10 h-10 rounded bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
+                              <div className="w-10 h-10 rounded-sm bg-[var(--surface)] border border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
                                 <Package className="w-4 h-4" />
                               </div>
                             )}
@@ -1766,7 +1766,7 @@ export const ProjectMasterView: React.FC = () => {
                               handleTagCatalogItemToProject(item.id);
                               setIsTagCatalogModalOpen(false);
                             }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] shrink-0 cursor-pointer shadow-xs"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] shrink-0 cursor-pointer shadow-xs"
                           >
                             <Tag className="w-3.5 h-3.5" />
                             <span>Tag to This Project</span>
@@ -1782,7 +1782,7 @@ export const ProjectMasterView: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setIsTagCatalogModalOpen(false)}
-                className="px-4 py-2 text-xs font-mono text-[var(--text)] border border-[var(--border)] rounded hover:border-[var(--accent)] cursor-pointer"
+                className="px-4 py-2 text-xs font-mono text-[var(--text)] border border-[var(--border)] rounded-sm hover:border-[var(--accent)] cursor-pointer"
               >
                 Done
               </button>

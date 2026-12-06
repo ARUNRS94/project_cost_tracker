@@ -35,7 +35,7 @@ export const LoginPage: React.FC = () => {
       {/* Top Bar with Brand & Theme Toggle */}
       <div className="max-w-[1180px] w-full mx-auto flex items-center justify-between pb-4 border-b border-[var(--border-soft)]">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] font-semibold">
+          <div className="w-8 h-8 rounded-sm bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--accent)] font-semibold">
             <Building2 className="w-4 h-4" />
           </div>
           <div>
@@ -47,17 +47,17 @@ export const LoginPage: React.FC = () => {
 
         <button
           onClick={toggleThemeMode}
-          className="flex items-center gap-2 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors"
+          className="flex items-center gap-2 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors"
           title={`Switch to ${themeMode === 'dark' ? 'Light' : 'Dark'} Mode`}
         >
           {themeMode === 'dark' ? (
             <>
-              <Sun className="w-3.5 h-3.5 text-[#C9A66B]" />
+              <Sun className="w-3.5 h-3.5 text-amber-400" />
               <span>Light Mode</span>
             </>
           ) : (
             <>
-              <Moon className="w-3.5 h-3.5 text-[#A88243]" />
+              <Moon className="w-3.5 h-3.5 text-[var(--accent)]" />
               <span>Dark Mode</span>
             </>
           )}
@@ -68,7 +68,7 @@ export const LoginPage: React.FC = () => {
       <div className="max-w-md w-full mx-auto my-auto py-8">
         <div className="bg-[var(--surface)] border border-[var(--border)] rounded-lg p-6 sm:p-8 shadow-xl relative">
           <div className="text-center mb-6">
-            <span className="badge-accent font-mono text-[10px] px-2.5 py-1 rounded font-semibold uppercase tracking-wider inline-block mb-2">
+            <span className="badge-accent font-mono text-[10px] px-2.5 py-1 rounded-sm font-semibold uppercase tracking-wider inline-block mb-2">
               Authentication Portal
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-normal text-[var(--text)]">
@@ -80,7 +80,7 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {errorMsg && (
-            <div className="mb-4 p-3 rounded bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-300 text-xs text-center font-mono">
+            <div className="mb-4 p-3 rounded-sm bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-300 text-xs text-center font-mono">
               {errorMsg}
             </div>
           )}
@@ -98,7 +98,7 @@ export const LoginPage: React.FC = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className="w-full pl-9 pr-3 py-2.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono"
+                  className="w-full pl-9 pr-3 py-2.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono"
                 />
               </div>
             </div>
@@ -116,7 +116,7 @@ export const LoginPage: React.FC = () => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter password"
-                  className="w-full pl-9 pr-3 py-2.5 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono"
+                  className="w-full pl-9 pr-3 py-2.5 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)] transition-colors font-mono"
                 />
               </div>
             </div>
@@ -127,7 +127,7 @@ export const LoginPage: React.FC = () => {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="rounded border-[var(--border)] text-[var(--accent)] focus:ring-0 bg-[var(--bg)]"
+                  className="rounded-sm border-[var(--border)] text-[var(--accent)] focus:ring-0 bg-[var(--bg)]"
                 />
                 <span className="text-[11px] font-mono">Remember session</span>
               </label>
@@ -138,7 +138,7 @@ export const LoginPage: React.FC = () => {
 
             <button
               type="submit"
-              className="w-full mt-2 py-2.5 px-4 rounded font-semibold text-xs bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+              className="w-full mt-2 py-2.5 px-4 rounded-sm font-semibold text-xs bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
             >
               <span>Sign In to Project Code Tracker</span>
               <ArrowRight className="w-4 h-4" />

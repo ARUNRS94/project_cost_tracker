@@ -31,7 +31,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] border border-transparent hover:border-[var(--border)] rounded transition-colors"
+            className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] border border-transparent hover:border-[var(--border)] rounded-sm transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -45,7 +45,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
                 src={imageUrl}
                 alt={title}
                 referrerPolicy="no-referrer"
-                className="max-h-[50vh] w-auto object-contain rounded border border-[var(--border-soft)]"
+                className="max-h-[50vh] w-auto object-contain rounded-sm border border-[var(--border-soft)]"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
                   const fallback = document.getElementById('receipt-image-fallback');
@@ -55,7 +55,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
               <div
                 id="receipt-image-fallback"
                 style={{ display: 'none' }}
-                className="w-full h-64 flex flex-col items-center justify-center bg-[var(--surface)] rounded border border-dashed border-[var(--border)] text-[var(--text-dim)]"
+                className="w-full h-64 flex flex-col items-center justify-center bg-[var(--surface)] rounded-sm border border-dashed border-[var(--border)] text-[var(--text-dim)]"
               >
                 <ImageIcon className="w-10 h-10 mb-2 text-[var(--text-faint)]" />
                 <p className="text-xs">Document scan preview unavailable</p>
@@ -63,7 +63,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
               </div>
             </div>
           ) : (
-            <div className="w-full h-64 flex flex-col items-center justify-center bg-[var(--surface)] rounded border border-dashed border-[var(--border)] text-[var(--text-dim)]">
+            <div className="w-full h-64 flex flex-col items-center justify-center bg-[var(--surface)] rounded-sm border border-dashed border-[var(--border)] text-[var(--text-dim)]">
               <FileText className="w-10 h-10 mb-2 text-[var(--text-faint)]" />
               <p className="text-xs">No scan or invoice bill attached</p>
               <p className="text-[11px] text-[var(--text-faint)] mt-1">

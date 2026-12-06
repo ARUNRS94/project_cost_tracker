@@ -8,6 +8,7 @@ import {
   Moon,
   LogOut,
   Plus,
+  Building2,
 } from 'lucide-react';
 
 interface HeaderProps {
@@ -47,17 +48,22 @@ export const Header: React.FC<HeaderProps> = ({
   ];
 
   return (
-    <header className="border-b border-[var(--border-soft)] bg-[var(--bg)] px-4 sm:px-6 pt-6 pb-0 transition-colors print:hidden">
+    <header className="sticky top-0 z-30 border-b border-[var(--border-soft)] bg-[var(--bg)]/75 backdrop-blur-xl px-4 sm:px-6 pt-5 pb-0 transition-colors print:hidden">
       <div className="max-w-[1240px] mx-auto">
         {/* Top brand & meta row */}
-        <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 pb-5 border-b border-[var(--border-soft)]">
-          <div>
-            <h1 className="font-display font-medium text-2xl md:text-3xl tracking-tight text-[var(--text)]">
-              Project Code Tracker
-            </h1>
-            <p className="text-xs sm:text-sm text-[var(--text-dim)] mt-1 max-w-xl">
-              Track project expenditures, budgets, client commitments, vendor ledgers, and customized quotations.
-            </p>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] text-white flex items-center justify-center shadow-[var(--shadow-accent)]">
+              <Building2 className="w-5 h-5" />
+            </div>
+            <div>
+              <h1 className="font-display font-bold text-xl md:text-2xl text-[var(--text)] leading-tight">
+                Project Code Tracker
+              </h1>
+              <p className="text-xs text-[var(--text-faint)] mt-0.5 max-w-xl hidden sm:block">
+                Expenditures, budgets, clients, vendors and quotations in one place.
+              </p>
+            </div>
           </div>
 
           {/* Right action controls */}
@@ -66,12 +72,12 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={toggleThemeMode}
               title={`Switch to ${themeMode === 'dark' ? 'Light' : 'Dark'} Mode`}
-              className="p-2 text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] rounded transition-colors cursor-pointer"
+              className="p-2 text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] rounded-sm transition-colors cursor-pointer"
             >
               {themeMode === 'dark' ? (
-                <Sun className="w-4 h-4 text-[#C9A66B]" />
+                <Sun className="w-4 h-4 text-amber-400" />
               ) : (
-                <Moon className="w-4 h-4 text-[#A88243]" />
+                <Moon className="w-4 h-4 text-[var(--accent)]" />
               )}
             </button>
 
@@ -79,14 +85,14 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenDataBackup}
               title="Import / Export Masters & Supabase DDL Migration"
-              className="p-2 text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] rounded transition-colors cursor-pointer"
+              className="p-2 text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--surface)] rounded-sm transition-colors cursor-pointer"
             >
               <Database className="w-4 h-4" />
             </button>
 
             {/* Signed-in profile display */}
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--surface)] border border-[var(--border)] rounded text-xs">
-              <div className="w-5 h-5 rounded-full bg-[var(--accent)] text-[#1E1B18] font-bold text-[10px] flex items-center justify-center">
+            <div className="flex items-center gap-2 px-3 py-1.5 bg-[var(--surface)] border border-[var(--border)] rounded-sm text-xs">
+              <div className="w-5 h-5 rounded-full bg-[var(--accent)] text-[var(--on-accent)] font-bold text-[10px] flex items-center justify-center">
                 {currentUser.full_name.charAt(0)}
               </div>
               <div className="flex flex-col">
@@ -105,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Primary Action Button: Record Expense */}
             <button
               onClick={onOpenNewExpense}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all whitespace-nowrap shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all whitespace-nowrap shadow-xs"
             >
               <Plus className="w-4 h-4" />
               <span>Record Expense</span>
@@ -114,7 +120,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Product / Module Tabs matching price-calculator.html */}
-        <div className="flex items-center gap-2 sm:gap-6 overflow-x-auto pt-2 scrollbar-none">
+        <nav className="flex items-center gap-1 overflow-x-auto pb-3 scrollbar-none">
           {navTabs.map((tab) => {
             const isMastersActive = tab.id === 'masters' && ['masters', 'clients', 'vendors', 'items', 'categories'].includes(activeTab);
             const isActive = activeTab === tab.id || isMastersActive;
@@ -122,21 +128,26 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`font-display text-sm sm:text-base py-3 px-1 transition-colors relative whitespace-nowrap shrink-0 ${
-                  isActive ? 'text-[var(--text)] font-semibold' : 'text-[var(--text-faint)] hover:text-[var(--text-dim)]'
+                className={`inline-flex items-center gap-2 text-sm font-medium py-2 px-3.5 rounded-full transition-colors whitespace-nowrap shrink-0 ${
+                  isActive
+                    ? 'bg-[var(--badge-accent-bg)] text-[var(--text)] ring-1 ring-inset ring-[var(--badge-accent-border)]'
+                    : 'text-[var(--text-faint)] hover:text-[var(--text)] hover:bg-[var(--surface-2)]'
                 }`}
               >
                 <span>{tab.label}</span>
                 {tab.count !== undefined && (
-                  <span className="ml-1.5 font-mono text-[11px] text-[var(--accent)]">({tab.count})</span>
-                )}
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--accent)]" />
+                  <span
+                    className={`font-mono text-[10px] leading-none px-1.5 py-1 rounded-full tabular-nums ${
+                      isActive ? 'bg-[var(--accent)] text-[var(--on-accent)]' : 'bg-[var(--surface-2)] text-[var(--text-dim)]'
+                    }`}
+                  >
+                    {tab.count}
+                  </span>
                 )}
               </button>
             );
           })}
-        </div>
+        </nav>
       </div>
     </header>
   );

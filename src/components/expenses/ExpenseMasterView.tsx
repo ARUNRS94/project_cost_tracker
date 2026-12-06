@@ -354,7 +354,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           <button
             onClick={handleDownloadFilteredCSV}
             title={`Download ${filteredExpenses.length} filtered expenses as CSV`}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden sm:inline">Download CSV ({filteredExpenses.length})</span>
@@ -365,7 +365,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
             <button
               onClick={() => setIsColumnDropdownOpen(!isColumnDropdownOpen)}
               title="Select columns to view in the table"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm border transition-colors cursor-pointer ${
                 isColumnDropdownOpen
                   ? 'bg-[var(--surface-2)] text-[var(--accent)] border-[var(--accent)]'
                   : 'bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)]'
@@ -419,7 +419,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                   ].map((col) => (
                     <label
                       key={col.key}
-                      className="flex items-center gap-2 p-1 rounded hover:bg-[var(--surface-2)] cursor-pointer text-[var(--text)]"
+                      className="flex items-center gap-2 p-1 rounded-sm hover:bg-[var(--surface-2)] cursor-pointer text-[var(--text)]"
                     >
                       <input
                         type="checkbox"
@@ -430,7 +430,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                             [col.key]: e.target.checked,
                           }))
                         }
-                        className="rounded border-[var(--border)] accent-[var(--accent)]"
+                        className="rounded-sm border-[var(--border)] accent-[var(--accent)]"
                       />
                       <span>{col.label}</span>
                     </label>
@@ -444,7 +444,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
 
           <button
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all whitespace-nowrap shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all whitespace-nowrap shadow-xs cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Record New Expense</span>
@@ -466,7 +466,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           <p className="text-[10.5px] text-[var(--text-faint)] uppercase tracking-wider font-mono">
             Paid & Settled
           </p>
-          <p className="text-xl font-mono text-emerald-600 dark:text-[#7C9885] font-medium tabular-nums mt-0.5">
+          <p className="text-xl font-mono text-[var(--green)] font-medium tabular-nums mt-0.5">
             {currency} {paidFilteredAmount.toLocaleString('en-IN')}
           </p>
         </div>
@@ -491,7 +491,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search expenses by description, vendor, invoice ref..."
-              className="w-full text-xs pl-9 pr-8 py-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] focus:border-[var(--accent)] outline-none"
+              className="w-full text-xs pl-9 pr-8 py-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] focus:border-[var(--accent)] outline-none"
             />
             {searchTerm && (
               <button
@@ -516,11 +516,11 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
               <button
                 key={preset.id}
                 onClick={() => applyDatePreset(preset.id as any)}
-                className={`px-2.5 py-1 rounded text-xs transition-colors cursor-pointer ${
+                className={`px-2.5 py-1 rounded-sm text-xs transition-colors cursor-pointer ${
                   datePreset === preset.id && !startDate && preset.id === 'all'
-                    ? 'bg-[var(--accent)] text-[#1E1B18] font-semibold'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
                     : datePreset === preset.id
-                    ? 'bg-[var(--accent)] text-[#1E1B18] font-semibold'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)] font-semibold'
                     : 'bg-[var(--bg)] text-[var(--text-dim)] border border-[var(--border)] hover:border-[var(--accent)]'
                 }`}
               >
@@ -533,7 +533,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
         {/* Row 2: Date From/To Range, Min/Max Amount, and Master Selectors */}
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border-soft)]">
           {/* Custom Date Range */}
-          <div className="flex items-center gap-1.5 text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1">
+          <div className="flex items-center gap-1.5 text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1">
             <Calendar className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
             <span className="text-[var(--text-faint)] font-mono text-[11px]">From:</span>
             <input
@@ -558,7 +558,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           </div>
 
           {/* Amount range filters */}
-          <div className="flex items-center gap-1.5 text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1">
+          <div className="flex items-center gap-1.5 text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1">
             <span className="text-[var(--text-faint)] font-mono text-[11px]">₹ Min:</span>
             <input
               type="number"
@@ -584,7 +584,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
               setSelectedClient(e.target.value);
               setSelectedProject('all');
             }}
-            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
           >
             <option value="all">All Clients</option>
             {clients.map((c) => (
@@ -598,7 +598,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           <select
             value={selectedProject}
             onChange={(e) => setSelectedProject(e.target.value)}
-            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
           >
             <option value="all">
               {selectedClient === 'all' ? 'All Projects' : 'All Projects for Client'}
@@ -617,7 +617,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
           >
             <option value="all">All Categories</option>
             {expenseCategories.map((c) => (
@@ -631,7 +631,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           <select
             value={selectedVendor}
             onChange={(e) => setSelectedVendor(e.target.value)}
-            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
           >
             <option value="all">All Vendors</option>
             {vendors.map((v) => (
@@ -645,7 +645,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           <select
             value={selectedPaymentStatus}
             onChange={(e) => setSelectedPaymentStatus(e.target.value)}
-            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="Paid">Paid</option>
@@ -657,7 +657,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           <select
             value={selectedPaymentMode}
             onChange={(e) => setSelectedPaymentMode(e.target.value)}
-            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+            className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
           >
             <option value="all">All Modes</option>
             <option value="Bank">Bank</option>
@@ -669,7 +669,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
           {hasActiveFilters && (
             <button
               onClick={handleResetAllFilters}
-              className="inline-flex items-center gap-1 text-xs text-red-500 hover:text-red-400 px-2 py-1 bg-red-500/10 rounded cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1 text-xs text-red-500 hover:text-red-400 px-2 py-1 bg-red-500/10 rounded-sm cursor-pointer transition-colors"
               title="Reset all active filters"
             >
               <RotateCcw className="w-3 h-3" />
@@ -891,7 +891,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                                   referenceNumber: exp.reference_number,
                                 })
                               }
-                              className="inline-flex items-center justify-center p-1.5 text-[var(--accent)] hover:opacity-80 rounded transition-colors cursor-pointer"
+                              className="inline-flex items-center justify-center p-1.5 text-[var(--accent)] hover:opacity-80 rounded-sm transition-colors cursor-pointer"
                               title="Inspect Bill / Scan"
                             >
                               <FileImage className="w-4 h-4" />
@@ -907,7 +907,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                         <td className="py-3 px-3.5 text-right space-x-1">
                           <button
                             onClick={() => handleOpenEdit(exp)}
-                            className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded transition-colors cursor-pointer"
+                            className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm transition-colors cursor-pointer"
                             title="Edit"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -916,7 +916,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                             onClick={() => {
                               deleteExpense(exp.id);
                             }}
-                            className="p-1 text-[var(--text-faint)] hover:text-red-500 rounded transition-colors cursor-pointer"
+                            className="p-1 text-[var(--text-faint)] hover:text-red-500 rounded-sm transition-colors cursor-pointer"
                             title="Delete"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -937,7 +937,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
       {viewMode === 'grid' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredExpenses.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-xs text-[var(--text-faint)] border border-dashed border-[var(--border)] rounded">
+            <div className="col-span-full py-12 text-center text-xs text-[var(--text-faint)] border border-dashed border-[var(--border)] rounded-sm">
               No expense records found.
             </div>
           ) : (
@@ -965,7 +965,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleOpenEdit(exp)}
-                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -976,7 +976,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                               deleteExpense(exp.id);
                             }
                           }}
-                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1042,7 +1042,7 @@ export const ExpenseMasterView: React.FC<ExpenseMasterViewProps> = ({
                             referenceNumber: exp.reference_number,
                           })
                         }
-                        className="p-1.5 rounded bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+                        className="p-1.5 rounded-sm bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
                         title="View Receipt"
                       >
                         <FileImage className="w-4 h-4" />

@@ -96,7 +96,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
           <button
             onClick={handleExportCSV}
             title="Export Categories to CSV"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden sm:inline">Export CSV</span>
@@ -104,7 +104,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
 
           <button
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs"
           >
             <Plus className="w-4 h-4" />
             <span>Add Category</span>
@@ -121,19 +121,19 @@ export const ExpenseCategoryMasterView: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search categories..."
-            className="w-full text-xs pl-9 pr-3 py-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
+            className="w-full text-xs pl-9 pr-3 py-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
           />
         </div>
 
         <div className="flex items-center gap-2.5">
-          <div className="flex items-center border border-[var(--border)] rounded overflow-hidden">
+          <div className="flex items-center border border-[var(--border)] rounded-sm overflow-hidden">
             {(['all', 'Active', 'Inactive'] as const).map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 text-xs font-mono transition-colors ${
                   statusFilter === st
-                    ? 'bg-[var(--accent)] text-[#1E1B18] font-bold'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold'
                     : 'bg-[var(--bg)] text-[var(--text-dim)] hover:text-[var(--text)]'
                 }`}
               >
@@ -173,7 +173,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => handleOpenEdit(cat)}
-                        className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                        className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                         title="Edit"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -190,7 +190,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                             deleteExpenseCategory(cat.id);
                           }
                         }}
-                        className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded"
+                        className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                         title="Delete"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -217,7 +217,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                     </span>
                   </div>
 
-                  <span className="font-mono text-xs text-[var(--text-faint)] bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--border)]">
+                  <span className="font-mono text-xs text-[var(--text-faint)] bg-[var(--surface-2)] px-2 py-0.5 rounded-sm border border-[var(--border)]">
                     {catExpenses.length} vouchers
                   </span>
                 </div>
@@ -273,7 +273,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                       <td className="py-3 px-3 text-right space-x-1">
                         <button
                           onClick={() => handleOpenEdit(cat)}
-                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -288,7 +288,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                               deleteExpenseCategory(cat.id);
                             }
                           }}
-                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                   value={formData.category_name}
                   onChange={(e) => setFormData({ ...formData, category_name: e.target.value })}
                   placeholder="e.g. Electrical Components & Power Units"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -342,7 +342,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Scope of expenditure, permissible account heads..."
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -353,7 +353,7 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, status: e.target.value as StatusActiveInactive })
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
@@ -364,13 +364,13 @@ export const ExpenseCategoryMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   {editingCategory ? 'Save Changes' : 'Create Category'}
                 </button>

@@ -84,7 +84,7 @@ export const MastersView: React.FC<MastersViewProps> = ({
           <button
             onClick={() => onOpenImport(activeSubTab)}
             title={`Import CSV data for ${subTabs.find(t => t.id === activeSubTab)?.label || 'Masters'}`}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] shadow-xs transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] shadow-xs transition-all cursor-pointer whitespace-nowrap"
           >
             <Upload className="w-4 h-4" />
             <span>Import CSV</span>
@@ -113,7 +113,7 @@ export const MastersView: React.FC<MastersViewProps> = ({
               <span
                 className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                   isActive
-                    ? 'bg-[var(--accent)] text-[#1E1B18]'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)]'
                     : 'bg-[var(--surface-2)] text-[var(--text-dim)] border border-[var(--border)]'
                 }`}
               >

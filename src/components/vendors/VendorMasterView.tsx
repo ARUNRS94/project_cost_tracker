@@ -117,7 +117,7 @@ export const VendorMasterView: React.FC = () => {
           <button
             onClick={handleExportCSV}
             title="Export Vendors Master to CSV"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden sm:inline">Export CSV</span>
@@ -125,7 +125,7 @@ export const VendorMasterView: React.FC = () => {
 
           <button
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs"
           >
             <Plus className="w-4 h-4" />
             <span>Add Vendor</span>
@@ -142,7 +142,7 @@ export const VendorMasterView: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search vendors by name, contact, GSTIN or type..."
-            className="w-full text-xs pl-9 pr-3 py-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
+            className="w-full text-xs pl-9 pr-3 py-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
           />
         </div>
 
@@ -151,7 +151,7 @@ export const VendorMasterView: React.FC = () => {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="text-xs px-3 py-1.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text-dim)] outline-none"
+            className="text-xs px-3 py-1.5 rounded-sm bg-[var(--surface)] border border-[var(--border)] text-[var(--text-dim)] outline-none"
           >
             <option value="all">All Vendor Types</option>
             {vendorTypes.map((vt) => (
@@ -162,14 +162,14 @@ export const VendorMasterView: React.FC = () => {
           </select>
 
           {/* Status Filter */}
-          <div className="flex items-center border border-[var(--border)] rounded overflow-hidden">
+          <div className="flex items-center border border-[var(--border)] rounded-sm overflow-hidden">
             {(['all', 'Active', 'Inactive'] as const).map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 text-xs font-mono transition-colors ${
                   statusFilter === st
-                    ? 'bg-[var(--accent)] text-[#1E1B18] font-bold'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold'
                     : 'bg-[var(--surface)] text-[var(--text-dim)] hover:text-[var(--text)]'
                 }`}
               >
@@ -218,7 +218,7 @@ export const VendorMasterView: React.FC = () => {
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => handleOpenEdit(vendor)}
-                        className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                        className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                         title="Edit"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -229,7 +229,7 @@ export const VendorMasterView: React.FC = () => {
                             deleteVendor(vendor.id);
                           }
                         }}
-                        className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded"
+                        className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                         title="Delete"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -265,7 +265,7 @@ export const VendorMasterView: React.FC = () => {
                   </div>
 
                   {vendor.gstin && (
-                    <span className="font-mono text-[10px] text-[var(--text-faint)] bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--border)]">
+                    <span className="font-mono text-[10px] text-[var(--text-faint)] bg-[var(--surface-2)] px-2 py-0.5 rounded-sm border border-[var(--border)]">
                       GST: {vendor.gstin}
                     </span>
                   )}
@@ -330,7 +330,7 @@ export const VendorMasterView: React.FC = () => {
                       <td className="py-3 px-3 text-right space-x-1">
                         <button
                           onClick={() => handleOpenEdit(vendor)}
-                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -341,7 +341,7 @@ export const VendorMasterView: React.FC = () => {
                               deleteVendor(vendor.id);
                             }
                           }}
-                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -384,7 +384,7 @@ export const VendorMasterView: React.FC = () => {
                   value={formData.vendor_name}
                   onChange={(e) => setFormData({ ...formData, vendor_name: e.target.value })}
                   placeholder="e.g. Paramount Signage Substrates"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -397,7 +397,7 @@ export const VendorMasterView: React.FC = () => {
                     value={formData.contact_person}
                     onChange={(e) => setFormData({ ...formData, contact_person: e.target.value })}
                     placeholder="e.g. Mukesh Jain"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -408,7 +408,7 @@ export const VendorMasterView: React.FC = () => {
                     value={formData.vendor_type}
                     onChange={(e) => setFormData({ ...formData, vendor_type: e.target.value })}
                     placeholder="Material Supplier / Labour / Fabrication"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -421,7 +421,7 @@ export const VendorMasterView: React.FC = () => {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98200 11223"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -431,7 +431,7 @@ export const VendorMasterView: React.FC = () => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="sales@vendor.com"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -444,7 +444,7 @@ export const VendorMasterView: React.FC = () => {
                     value={formData.gstin}
                     onChange={(e) => setFormData({ ...formData, gstin: e.target.value })}
                     placeholder="27AAAPM1234F1Z8"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -454,7 +454,7 @@ export const VendorMasterView: React.FC = () => {
                     onChange={(e) =>
                       setFormData({ ...formData, status: e.target.value as StatusActiveInactive })
                     }
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   >
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
@@ -469,7 +469,7 @@ export const VendorMasterView: React.FC = () => {
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                   placeholder="Industrial Area, Shed No. 12, Pimpri, Pune, MH"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -480,7 +480,7 @@ export const VendorMasterView: React.FC = () => {
                   value={formData.remarks}
                   onChange={(e) => setFormData({ ...formData, remarks: e.target.value })}
                   placeholder="Specializations, credit period, negotiated discount rates..."
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -488,13 +488,13 @@ export const VendorMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   {editingVendor ? 'Save Changes' : 'Create Vendor'}
                 </button>

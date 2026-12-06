@@ -301,7 +301,7 @@ export const TeamMasterView: React.FC = () => {
           <button
             onClick={handleExportCSV}
             title="Export data to CSV"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden sm:inline">Export CSV</span>
@@ -313,7 +313,7 @@ export const TeamMasterView: React.FC = () => {
                 setPolicySavedToast(true);
                 setTimeout(() => setPolicySavedToast(false), 3000);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>Save Policy Matrix</span>
@@ -323,7 +323,7 @@ export const TeamMasterView: React.FC = () => {
           {activeSubTab === 'members' && (
             <button
               onClick={handleOpenNewMember}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Member</span>
@@ -333,7 +333,7 @@ export const TeamMasterView: React.FC = () => {
           {activeSubTab === 'roles' && (
             <button
               onClick={handleOpenNewRole}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add Role</span>
@@ -347,7 +347,7 @@ export const TeamMasterView: React.FC = () => {
                 setAssignRoleId(roles[0]?.id || 1);
                 setIsAssignModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Assign Role</span>
@@ -431,7 +431,7 @@ export const TeamMasterView: React.FC = () => {
             placeholder={`Search ${activeSubTab}...`}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] placeholder-[var(--text-faint)] focus:outline-none focus:border-[var(--accent)]"
+            className="w-full pl-9 pr-4 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] placeholder-[var(--text-faint)] focus:outline-none focus:border-[var(--accent)]"
           />
         </div>
 
@@ -440,7 +440,7 @@ export const TeamMasterView: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 bg-[var(--surface)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+              className="px-3 py-2 bg-[var(--surface)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
             >
               <option value="all">All Statuses</option>
               <option value="Active">Active</option>
@@ -470,7 +470,7 @@ export const TeamMasterView: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setRolePermissions(DEFAULT_ROLE_PERMS)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text-dim)] hover:text-[var(--text)] hover:border-[var(--accent)] transition-colors cursor-pointer"
                 title="Reset to recommended security baseline"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -482,7 +482,7 @@ export const TeamMasterView: React.FC = () => {
                   setPolicySavedToast(true);
                   setTimeout(() => setPolicySavedToast(false), 3000);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all cursor-pointer shadow-xs"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Matrix</span>
@@ -578,7 +578,7 @@ export const TeamMasterView: React.FC = () => {
                                         return { ...prev, [role.id]: updated };
                                       });
                                     }}
-                                    className="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)] cursor-pointer"
+                                    className="w-4 h-4 rounded-sm border-[var(--border)] accent-[var(--accent)] cursor-pointer"
                                   />
                                 </td>
                               );
@@ -599,7 +599,7 @@ export const TeamMasterView: React.FC = () => {
       {activeSubTab === 'members' && viewMode === 'grid' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredUsers.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-xs text-[var(--text-faint)] border border-dashed border-[var(--border)] rounded">
+            <div className="col-span-full py-12 text-center text-xs text-[var(--text-faint)] border border-dashed border-[var(--border)] rounded-sm">
               No team members found.
             </div>
           ) : (
@@ -610,12 +610,12 @@ export const TeamMasterView: React.FC = () => {
               return (
                 <div
                   key={member.id}
-                  className="bg-[var(--surface)] border border-[var(--border-soft)] rounded p-4 flex flex-col justify-between hover:border-[var(--border)] transition-colors"
+                  className="bg-[var(--surface)] border border-[var(--border-soft)] rounded-sm p-4 flex flex-col justify-between hover:border-[var(--border)] transition-colors"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-2.5">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-display font-medium text-[var(--accent)] text-sm">
+                        <div className="w-9 h-9 rounded-sm bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center font-display font-medium text-[var(--accent)] text-sm">
                           {member.full_name
                             .split(' ')
                             .map((p) => p[0])
@@ -640,7 +640,7 @@ export const TeamMasterView: React.FC = () => {
                       </div>
 
                       <span
-                        className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                        className={`text-[10px] font-mono px-2 py-0.5 rounded-sm border ${
                           member.status === 'Active'
                             ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/30'
                             : 'bg-red-50 text-red-700 border-red-300 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/30'
@@ -697,7 +697,7 @@ export const TeamMasterView: React.FC = () => {
                   <div className="flex items-center justify-end gap-2 pt-3 mt-3 border-t border-[var(--border-soft)]">
                     <button
                       onClick={() => handleOpenEditMember(member)}
-                      className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] border border-transparent hover:border-[var(--border)] rounded transition-colors"
+                      className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] border border-transparent hover:border-[var(--border)] rounded-sm transition-colors"
                       title="Edit Member"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -709,7 +709,7 @@ export const TeamMasterView: React.FC = () => {
                             deleteUser(member.id);
                           }
                         }}
-                        className="p-1.5 text-red-400 hover:text-red-300 border border-transparent hover:border-[var(--border)] rounded transition-colors"
+                        className="p-1.5 text-red-400 hover:text-red-300 border border-transparent hover:border-[var(--border)] rounded-sm transition-colors"
                         title="Delete Member"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -774,7 +774,7 @@ export const TeamMasterView: React.FC = () => {
                       </td>
                       <td className="py-3 px-3">
                         <span
-                          className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                          className={`text-[10px] font-mono px-2 py-0.5 rounded-sm border ${
                             member.status === 'Active'
                               ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/30'
                               : 'bg-red-50 text-red-700 border-red-300 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/30'
@@ -795,7 +795,7 @@ export const TeamMasterView: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleOpenEditMember(member)}
-                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -807,7 +807,7 @@ export const TeamMasterView: React.FC = () => {
                                 deleteUser(member.id);
                               }
                             }}
-                            className="p-1 text-red-400 hover:text-red-300 rounded"
+                            className="p-1 text-red-400 hover:text-red-300 rounded-sm"
                             title="Delete"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -832,7 +832,7 @@ export const TeamMasterView: React.FC = () => {
             return (
               <div
                 key={role.id}
-                className="bg-[var(--surface)] border border-[var(--border-soft)] rounded p-4 flex flex-col justify-between hover:border-[var(--border)] transition-colors"
+                className="bg-[var(--surface)] border border-[var(--border-soft)] rounded-sm p-4 flex flex-col justify-between hover:border-[var(--border)] transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3 mb-2">
@@ -841,7 +841,7 @@ export const TeamMasterView: React.FC = () => {
                       <h3 className="text-sm font-semibold text-[var(--text)]">{role.role_name}</h3>
                     </div>
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                      className={`text-[10px] font-mono px-2 py-0.5 rounded-sm border ${
                         role.status === 'Active'
                           ? 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-400 dark:border-emerald-800/30'
                           : 'bg-red-50 text-red-700 border-red-300 dark:bg-red-950/30 dark:text-red-400 dark:border-red-800/30'
@@ -864,7 +864,7 @@ export const TeamMasterView: React.FC = () => {
                 <div className="flex items-center justify-end gap-2 pt-3 mt-3 border-t border-[var(--border-soft)]">
                   <button
                     onClick={() => handleOpenEditRole(role)}
-                    className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] border border-transparent hover:border-[var(--border)] rounded transition-colors"
+                    className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] border border-transparent hover:border-[var(--border)] rounded-sm transition-colors"
                     title="Edit Role"
                   >
                     <Edit2 className="w-3.5 h-3.5" />
@@ -876,7 +876,7 @@ export const TeamMasterView: React.FC = () => {
                           deleteRole(role.id);
                         }
                       }}
-                      className="p-1.5 text-red-400 hover:text-red-300 border border-transparent hover:border-[var(--border)] rounded transition-colors"
+                      className="p-1.5 text-red-400 hover:text-red-300 border border-transparent hover:border-[var(--border)] rounded-sm transition-colors"
                       title="Delete Role"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -891,7 +891,7 @@ export const TeamMasterView: React.FC = () => {
 
       {/* SUB-TAB 3: ROLE MAPPINGS */}
       {activeSubTab === 'assignments' && (
-        <div className="bg-[var(--surface)] border border-[var(--border)] rounded overflow-hidden">
+        <div className="bg-[var(--surface)] border border-[var(--border)] rounded-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
@@ -919,7 +919,7 @@ export const TeamMasterView: React.FC = () => {
                         {user?.designation || 'Staff'}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[11px] rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--accent)]">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[11px] rounded-sm bg-[var(--surface-2)] border border-[var(--border)] text-[var(--accent)]">
                           <Shield className="w-2.5 h-2.5" />
                           {role?.role_name || `Role #${urm.role_id}`}
                         </span>
@@ -937,7 +937,7 @@ export const TeamMasterView: React.FC = () => {
                               removeUserRole(urm.id);
                             }
                           }}
-                          className="p-1 text-red-400 hover:text-red-300 border border-transparent hover:border-[var(--border)] rounded transition-colors"
+                          className="p-1 text-red-400 hover:text-red-300 border border-transparent hover:border-[var(--border)] rounded-sm transition-colors"
                           title="Remove Assignment"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -980,7 +980,7 @@ export const TeamMasterView: React.FC = () => {
                   value={memberForm.full_name}
                   onChange={(e) => setMemberForm({ ...memberForm, full_name: e.target.value })}
                   placeholder="e.g. Ramesh Patel"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -992,7 +992,7 @@ export const TeamMasterView: React.FC = () => {
                   value={memberForm.email}
                   onChange={(e) => setMemberForm({ ...memberForm, email: e.target.value })}
                   placeholder="ramesh@projectcode.com"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -1004,7 +1004,7 @@ export const TeamMasterView: React.FC = () => {
                     value={memberForm.phone}
                     onChange={(e) => setMemberForm({ ...memberForm, phone: e.target.value })}
                     placeholder="+91 98765 43210"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -1014,7 +1014,7 @@ export const TeamMasterView: React.FC = () => {
                     value={memberForm.designation}
                     onChange={(e) => setMemberForm({ ...memberForm, designation: e.target.value })}
                     placeholder="Site Engineer"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -1026,7 +1026,7 @@ export const TeamMasterView: React.FC = () => {
                   onChange={(e) =>
                     setMemberForm({ ...memberForm, status: e.target.value as StatusActiveInactive })
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
@@ -1037,13 +1037,13 @@ export const TeamMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsMemberModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   {editingMember ? 'Save Changes' : 'Create Member'}
                 </button>
@@ -1081,7 +1081,7 @@ export const TeamMasterView: React.FC = () => {
                   value={roleForm.role_name}
                   onChange={(e) => setRoleForm({ ...roleForm, role_name: e.target.value })}
                   placeholder="e.g. Quantity Surveyor"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -1092,7 +1092,7 @@ export const TeamMasterView: React.FC = () => {
                   value={roleForm.description}
                   onChange={(e) => setRoleForm({ ...roleForm, description: e.target.value })}
                   placeholder="Describe module access and operational scope..."
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -1103,7 +1103,7 @@ export const TeamMasterView: React.FC = () => {
                   onChange={(e) =>
                     setRoleForm({ ...roleForm, status: e.target.value as StatusActiveInactive })
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
@@ -1114,13 +1114,13 @@ export const TeamMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsRoleModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   {editingRole ? 'Save Changes' : 'Create Role'}
                 </button>
@@ -1153,7 +1153,7 @@ export const TeamMasterView: React.FC = () => {
                 <select
                   value={assignUserId}
                   onChange={(e) => setAssignUserId(parseInt(e.target.value, 10))}
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   {users.map((u) => (
                     <option key={u.id} value={u.id}>
@@ -1168,7 +1168,7 @@ export const TeamMasterView: React.FC = () => {
                 <select
                   value={assignRoleId}
                   onChange={(e) => setAssignRoleId(parseInt(e.target.value, 10))}
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -1182,13 +1182,13 @@ export const TeamMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsAssignModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   Confirm Assignment
                 </button>
@@ -1220,7 +1220,7 @@ export const TeamMasterView: React.FC = () => {
                 <select
                   value={quickRoleId}
                   onChange={(e) => setQuickRoleId(parseInt(e.target.value, 10))}
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   {roles.map((r) => (
                     <option key={r.id} value={r.id}>
@@ -1240,7 +1240,7 @@ export const TeamMasterView: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-3.5 py-1.5 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-3.5 py-1.5 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   Assign Role
                 </button>

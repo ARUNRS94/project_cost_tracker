@@ -110,7 +110,7 @@ export const ClientMasterView: React.FC = () => {
           <button
             onClick={handleExportCSV}
             title="Export Clients Master to CSV"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden sm:inline">Export CSV</span>
@@ -118,7 +118,7 @@ export const ClientMasterView: React.FC = () => {
 
           <button
             onClick={handleOpenCreate}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all shadow-xs"
           >
             <Plus className="w-4 h-4" />
             <span>Add Client</span>
@@ -135,20 +135,20 @@ export const ClientMasterView: React.FC = () => {
             placeholder="Search by client name, contact, email or GSTIN..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-4 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] placeholder-[var(--text-faint)] focus:outline-none focus:border-[var(--accent)]"
+            className="w-full pl-9 pr-4 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] placeholder-[var(--text-faint)] focus:outline-none focus:border-[var(--accent)]"
           />
         </div>
 
         <div className="flex items-center gap-2.5">
           {/* Status Filter */}
-          <div className="flex items-center border border-[var(--border)] rounded overflow-hidden">
+          <div className="flex items-center border border-[var(--border)] rounded-sm overflow-hidden">
             {(['all', 'Active', 'Inactive'] as const).map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 text-xs font-mono transition-colors ${
                   statusFilter === st
-                    ? 'bg-[var(--accent)] text-[#1E1B18] font-bold'
+                    ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold'
                     : 'bg-[var(--surface)] text-[var(--text-dim)] hover:text-[var(--text)]'
                 }`}
               >
@@ -166,7 +166,7 @@ export const ClientMasterView: React.FC = () => {
       {viewMode === 'grid' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {filteredClients.length === 0 ? (
-            <div className="col-span-full py-12 text-center text-xs text-[var(--text-faint)] border border-dashed border-[var(--border)] rounded">
+            <div className="col-span-full py-12 text-center text-xs text-[var(--text-faint)] border border-dashed border-[var(--border)] rounded-sm">
               No clients found matching criteria.
             </div>
           ) : (
@@ -202,7 +202,7 @@ export const ClientMasterView: React.FC = () => {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleOpenEdit(client)}
-                          className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded transition-colors"
+                          className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm transition-colors"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -213,7 +213,7 @@ export const ClientMasterView: React.FC = () => {
                               deleteClient(client.id);
                             }
                           }}
-                          className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded transition-colors"
+                          className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded-sm transition-colors"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -251,7 +251,7 @@ export const ClientMasterView: React.FC = () => {
                     </div>
 
                     {client.gstin && (
-                      <span className="font-mono text-[10px] text-[var(--text-faint)] bg-[var(--surface-2)] px-2 py-0.5 rounded border border-[var(--border)]">
+                      <span className="font-mono text-[10px] text-[var(--text-faint)] bg-[var(--surface-2)] px-2 py-0.5 rounded-sm border border-[var(--border)]">
                         GST: {client.gstin}
                       </span>
                     )}
@@ -320,7 +320,7 @@ export const ClientMasterView: React.FC = () => {
                       <td className="py-3 px-3 text-right space-x-1">
                         <button
                           onClick={() => handleOpenEdit(client)}
-                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export const ClientMasterView: React.FC = () => {
                               deleteClient(client.id);
                             }
                           }}
-                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -374,7 +374,7 @@ export const ClientMasterView: React.FC = () => {
                   value={formData.client_name}
                   onChange={(e) => setFormData({ ...formData, client_name: e.target.value })}
                   placeholder="e.g. Acme Commercial Developers"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -387,7 +387,7 @@ export const ClientMasterView: React.FC = () => {
                     value={formData.contact_person}
                     onChange={(e) => setFormData({ ...formData, contact_person: e.target.value })}
                     placeholder="e.g. Vikram Malhotra"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -397,7 +397,7 @@ export const ClientMasterView: React.FC = () => {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+91 98201 00000"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -410,7 +410,7 @@ export const ClientMasterView: React.FC = () => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="contact@company.in"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -420,7 +420,7 @@ export const ClientMasterView: React.FC = () => {
                     value={formData.gstin}
                     onChange={(e) => setFormData({ ...formData, gstin: e.target.value })}
                     placeholder="27AAACA1234A1Z5"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
@@ -432,7 +432,7 @@ export const ClientMasterView: React.FC = () => {
                   value={formData.address}
                   onChange={(e) => setFormData({ ...formData, address: e.target.value })}
                   placeholder="Plot 42, Bandra Kurla Complex, Mumbai, MH"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -443,7 +443,7 @@ export const ClientMasterView: React.FC = () => {
                   onChange={(e) =>
                     setFormData({ ...formData, status: e.target.value as StatusActiveInactive })
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
@@ -454,13 +454,13 @@ export const ClientMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   {editingClient ? 'Save Changes' : 'Create Client'}
                 </button>

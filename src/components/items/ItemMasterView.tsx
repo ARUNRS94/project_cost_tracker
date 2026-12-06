@@ -222,12 +222,12 @@ export const ItemMasterView: React.FC = () => {
 
         <div className="flex items-center gap-2">
           {/* Sub-tab switcher */}
-          <div className="flex items-center border border-[var(--border)] rounded overflow-hidden mr-2 bg-[var(--surface)]">
+          <div className="flex items-center border border-[var(--border)] rounded-sm overflow-hidden mr-2 bg-[var(--surface)]">
             <button
               onClick={() => setSubTab('items')}
               className={`px-3 py-1.5 text-xs font-mono transition-colors ${
                 subTab === 'items'
-                  ? 'bg-[var(--accent)] text-[#1E1B18] font-bold'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold'
                   : 'text-[var(--text-dim)] hover:text-[var(--text)]'
               }`}
             >
@@ -237,7 +237,7 @@ export const ItemMasterView: React.FC = () => {
               onClick={() => setSubTab('types')}
               className={`px-3 py-1.5 text-xs font-mono transition-colors border-l border-[var(--border)] ${
                 subTab === 'types'
-                  ? 'bg-[var(--accent)] text-[#1E1B18] font-bold'
+                  ? 'bg-[var(--accent)] text-[var(--on-accent)] font-bold'
                   : 'text-[var(--text-dim)] hover:text-[var(--text)]'
               }`}
             >
@@ -248,7 +248,7 @@ export const ItemMasterView: React.FC = () => {
           <button
             onClick={handleExportCSV}
             title="Export to CSV"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-sm bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-[var(--accent)]" />
             <span className="hidden sm:inline">Export CSV</span>
@@ -257,7 +257,7 @@ export const ItemMasterView: React.FC = () => {
           {subTab === 'items' ? (
             <button
               onClick={handleOpenCreateItem}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all whitespace-nowrap shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all whitespace-nowrap shadow-xs"
             >
               <Plus className="w-4 h-4" />
               <span>New Item</span>
@@ -265,7 +265,7 @@ export const ItemMasterView: React.FC = () => {
           ) : (
             <button
               onClick={handleOpenCreateType}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18] transition-all whitespace-nowrap shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)] transition-all whitespace-nowrap shadow-xs"
             >
               <Plus className="w-4 h-4" />
               <span>New Item Type</span>
@@ -283,7 +283,7 @@ export const ItemMasterView: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={subTab === 'items' ? 'Search items by name, specification...' : 'Search item types...'}
-            className="w-full text-xs pl-9 pr-3 py-2 rounded bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
+            className="w-full text-xs pl-9 pr-3 py-2 rounded-sm bg-[var(--bg)] border border-[var(--border)] text-[var(--text)] placeholder-[var(--text-faint)] outline-none focus:border-[var(--accent)]"
           />
         </div>
 
@@ -292,7 +292,7 @@ export const ItemMasterView: React.FC = () => {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}
-              className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+              className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
             >
               <option value="all">All Item Types</option>
               {itemTypes.map((t) => (
@@ -305,7 +305,7 @@ export const ItemMasterView: React.FC = () => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
+              className="text-xs bg-[var(--bg)] border border-[var(--border)] rounded-sm px-2.5 py-1.5 text-[var(--text)] outline-none cursor-pointer"
             >
               <option value="all">All Status</option>
               <option value="Active">Active</option>
@@ -342,7 +342,7 @@ export const ItemMasterView: React.FC = () => {
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => handleOpenEditItem(item)}
-                        className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                        className="p-1.5 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                         title="Edit Item"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
@@ -353,7 +353,7 @@ export const ItemMasterView: React.FC = () => {
                             deleteItem(item.id);
                           }
                         }}
-                        className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded"
+                        className="p-1.5 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                         title="Delete Item"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -382,7 +382,7 @@ export const ItemMasterView: React.FC = () => {
                             imageUrl: item.reference_picture,
                           })
                         }
-                        className="h-24 w-full rounded overflow-hidden border border-[var(--border)] bg-[var(--bg)] relative cursor-pointer group flex items-center justify-center"
+                        className="h-24 w-full rounded-sm overflow-hidden border border-[var(--border)] bg-[var(--bg)] relative cursor-pointer group flex items-center justify-center"
                       >
                         {item.reference_picture ? (
                           <img
@@ -406,7 +406,7 @@ export const ItemMasterView: React.FC = () => {
                             imageUrl: item.work_location_picture,
                           })
                         }
-                        className="h-24 w-full rounded overflow-hidden border border-[var(--border)] bg-[var(--bg)] relative cursor-pointer group flex items-center justify-center"
+                        className="h-24 w-full rounded-sm overflow-hidden border border-[var(--border)] bg-[var(--bg)] relative cursor-pointer group flex items-center justify-center"
                       >
                         {item.work_location_picture ? (
                           <img
@@ -424,7 +424,7 @@ export const ItemMasterView: React.FC = () => {
                   </div>
 
                   {/* Dimensions & Remark */}
-                  <div className="mt-3 p-2 bg-[var(--bg)] rounded text-xs space-y-1 border border-[var(--border)]">
+                  <div className="mt-3 p-2 bg-[var(--bg)] rounded-sm text-xs space-y-1 border border-[var(--border)]">
                     <div className="flex items-center justify-between text-[11px]">
                       <span className="text-[var(--text-faint)]">Dimensions:</span>
                       <span className="text-[var(--text)] font-medium font-mono">{item.item_size}</span>
@@ -484,10 +484,10 @@ export const ItemMasterView: React.FC = () => {
                                 imageUrl: item.reference_picture,
                               })
                             }
-                            className="w-10 h-10 object-cover rounded border border-[var(--border)] cursor-pointer hover:opacity-80"
+                            className="w-10 h-10 object-cover rounded-sm border border-[var(--border)] cursor-pointer hover:opacity-80"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
+                          <div className="w-10 h-10 rounded-sm bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
                             <ImageIcon className="w-4 h-4" />
                           </div>
                         )}
@@ -504,10 +504,10 @@ export const ItemMasterView: React.FC = () => {
                                 imageUrl: item.work_location_picture,
                               })
                             }
-                            className="w-10 h-10 object-cover rounded border border-[var(--border)] cursor-pointer hover:opacity-80"
+                            className="w-10 h-10 object-cover rounded-sm border border-[var(--border)] cursor-pointer hover:opacity-80"
                           />
                         ) : (
-                          <div className="w-10 h-10 rounded bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
+                          <div className="w-10 h-10 rounded-sm bg-[var(--surface-2)] border border-[var(--border)] flex items-center justify-center text-[var(--text-faint)]">
                             <MapPin className="w-4 h-4" />
                           </div>
                         )}
@@ -519,7 +519,7 @@ export const ItemMasterView: React.FC = () => {
                         </div>
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)]">
+                        <span className="text-[10px] font-mono px-2 py-0.5 rounded-sm bg-[var(--surface-2)] text-[var(--accent)] border border-[var(--border)]">
                           {itemType?.description || 'Custom Item'}
                         </span>
                       </td>
@@ -541,7 +541,7 @@ export const ItemMasterView: React.FC = () => {
                       <td className="py-2.5 px-3 text-right space-x-1">
                         <button
                           onClick={() => handleOpenEditItem(item)}
-                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                           title="Edit"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
@@ -552,7 +552,7 @@ export const ItemMasterView: React.FC = () => {
                               deleteItem(item.id);
                             }
                           }}
-                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded"
+                          className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                           title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -595,7 +595,7 @@ export const ItemMasterView: React.FC = () => {
                         <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => handleOpenEditType(type)}
-                            className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded"
+                            className="p-1 text-[var(--text-faint)] hover:text-[var(--text)] rounded-sm"
                             title="Edit Type"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -610,7 +610,7 @@ export const ItemMasterView: React.FC = () => {
                                 deleteItemType(type.id);
                               }
                             }}
-                            className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded"
+                            className="p-1 text-[var(--text-faint)] hover:text-red-400 rounded-sm"
                             title="Delete Type"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -664,7 +664,7 @@ export const ItemMasterView: React.FC = () => {
                   value={itemFormData.item_name}
                   onChange={(e) => setItemFormData({ ...itemFormData, item_name: e.target.value })}
                   placeholder="e.g. LED Backlit Acrylic Architectural Signage Lettering"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -677,7 +677,7 @@ export const ItemMasterView: React.FC = () => {
                     onChange={(e) =>
                       setItemFormData({ ...itemFormData, item_type_id: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   >
                     {itemTypes.map((t) => (
                       <option key={t.id} value={t.id}>
@@ -693,7 +693,7 @@ export const ItemMasterView: React.FC = () => {
                     onChange={(e) =>
                       setItemFormData({ ...itemFormData, status: e.target.value as StatusActiveInactive })
                     }
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                   >
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
@@ -713,7 +713,7 @@ export const ItemMasterView: React.FC = () => {
                       project_id: e.target.value ? Number(e.target.value) : null,
                     })
                   }
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 >
                   <option value="">General Catalog / All Projects</option>
                   {projects.map((p) => (
@@ -731,7 +731,7 @@ export const ItemMasterView: React.FC = () => {
                   value={itemFormData.description}
                   onChange={(e) => setItemFormData({ ...itemFormData, description: e.target.value })}
                   placeholder="Material grade, wattage, finish, mounting bracket requirements..."
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -743,7 +743,7 @@ export const ItemMasterView: React.FC = () => {
                     value={itemFormData.item_size}
                     onChange={(e) => setItemFormData({ ...itemFormData, item_size: e.target.value })}
                     placeholder="e.g. 12 ft x 3.5 ft x 4 inch"
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
                 <div>
@@ -755,14 +755,14 @@ export const ItemMasterView: React.FC = () => {
                     onChange={(e) =>
                       setItemFormData({ ...itemFormData, default_rate: Number(e.target.value) })
                     }
-                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
+                    className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] font-mono focus:outline-none focus:border-[var(--accent)]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Reference Picture Upload */}
-                <div className="p-3 rounded bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between">
+                <div className="p-3 rounded-sm bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between">
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-xs font-mono text-[var(--text)] font-semibold flex items-center gap-1.5">
                       <ImageIcon className="w-3.5 h-3.5 text-[var(--accent)]" />
@@ -787,7 +787,7 @@ export const ItemMasterView: React.FC = () => {
                         <img
                           src={itemFormData.reference_picture}
                           alt="Reference preview"
-                          className="w-16 h-16 object-cover rounded border border-[var(--border)] bg-[var(--bg)]"
+                          className="w-16 h-16 object-cover rounded-sm border border-[var(--border)] bg-[var(--bg)]"
                         />
                         <button
                           type="button"
@@ -799,7 +799,7 @@ export const ItemMasterView: React.FC = () => {
                               imageUrl: itemFormData.reference_picture,
                             })
                           }
-                          className="absolute inset-0 bg-black/50 text-white opacity-0 group-hover:opacity-100 flex items-center justify-center rounded text-[10px] font-mono transition-opacity cursor-pointer"
+                          className="absolute inset-0 bg-black/50 text-white opacity-0 group-hover:opacity-100 flex items-center justify-center rounded-sm text-[10px] font-mono transition-opacity cursor-pointer"
                         >
                           View
                         </button>
@@ -808,7 +808,7 @@ export const ItemMasterView: React.FC = () => {
                         <p className="text-xs text-emerald-600 dark:text-emerald-400 font-mono font-medium truncate">
                           ✓ Photo Loaded
                         </p>
-                        <label className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded bg-[var(--surface-2)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer transition-colors">
+                        <label className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-sm bg-[var(--surface-2)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer transition-colors">
                           <Upload className="w-3 h-3 text-[var(--accent)]" />
                           <span>Change Photo</span>
                           <input
@@ -821,7 +821,7 @@ export const ItemMasterView: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <label className="flex flex-col items-center justify-center p-4 border border-dashed border-[var(--border)] hover:border-[var(--accent)] rounded bg-[var(--bg)] hover:bg-[var(--surface-2)] cursor-pointer text-center transition-colors group">
+                    <label className="flex flex-col items-center justify-center p-4 border border-dashed border-[var(--border)] hover:border-[var(--accent)] rounded-sm bg-[var(--bg)] hover:bg-[var(--surface-2)] cursor-pointer text-center transition-colors group">
                       <Upload className="w-5 h-5 text-[var(--accent)] group-hover:scale-110 transition-transform mb-1" />
                       <span className="text-xs font-semibold text-[var(--text)]">Upload Reference Photo</span>
                       <span className="text-[10px] text-[var(--text-faint)] mt-0.5">Click to choose image file</span>
@@ -836,7 +836,7 @@ export const ItemMasterView: React.FC = () => {
                 </div>
 
                 {/* Work Location Picture Upload */}
-                <div className="p-3 rounded bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between">
+                <div className="p-3 rounded-sm bg-[var(--surface)] border border-[var(--border)] flex flex-col justify-between">
                   <div className="flex items-center justify-between mb-2">
                     <label className="text-xs font-mono text-[var(--text)] font-semibold flex items-center gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-[var(--accent)]" />
@@ -861,7 +861,7 @@ export const ItemMasterView: React.FC = () => {
                         <img
                           src={itemFormData.work_location_picture}
                           alt="Location preview"
-                          className="w-16 h-16 object-cover rounded border border-[var(--border)] bg-[var(--bg)]"
+                          className="w-16 h-16 object-cover rounded-sm border border-[var(--border)] bg-[var(--bg)]"
                         />
                         <button
                           type="button"
@@ -873,7 +873,7 @@ export const ItemMasterView: React.FC = () => {
                               imageUrl: itemFormData.work_location_picture,
                             })
                           }
-                          className="absolute inset-0 bg-black/50 text-white opacity-0 group-hover:opacity-100 flex items-center justify-center rounded text-[10px] font-mono transition-opacity cursor-pointer"
+                          className="absolute inset-0 bg-black/50 text-white opacity-0 group-hover:opacity-100 flex items-center justify-center rounded-sm text-[10px] font-mono transition-opacity cursor-pointer"
                         >
                           View
                         </button>
@@ -882,7 +882,7 @@ export const ItemMasterView: React.FC = () => {
                         <p className="text-xs text-emerald-600 dark:text-emerald-400 font-mono font-medium truncate">
                           ✓ Photo Loaded
                         </p>
-                        <label className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded bg-[var(--surface-2)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer transition-colors">
+                        <label className="mt-2 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-sm bg-[var(--surface-2)] hover:bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] cursor-pointer transition-colors">
                           <Upload className="w-3 h-3 text-[var(--accent)]" />
                           <span>Change Photo</span>
                           <input
@@ -895,7 +895,7 @@ export const ItemMasterView: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <label className="flex flex-col items-center justify-center p-4 border border-dashed border-[var(--border)] hover:border-[var(--accent)] rounded bg-[var(--bg)] hover:bg-[var(--surface-2)] cursor-pointer text-center transition-colors group">
+                    <label className="flex flex-col items-center justify-center p-4 border border-dashed border-[var(--border)] hover:border-[var(--accent)] rounded-sm bg-[var(--bg)] hover:bg-[var(--surface-2)] cursor-pointer text-center transition-colors group">
                       <Upload className="w-5 h-5 text-[var(--accent)] group-hover:scale-110 transition-transform mb-1" />
                       <span className="text-xs font-semibold text-[var(--text)]">Upload Work Location Photo</span>
                       <span className="text-[10px] text-[var(--text-faint)] mt-0.5">Façade, wall or site photo</span>
@@ -917,7 +917,7 @@ export const ItemMasterView: React.FC = () => {
                   value={itemFormData.remark}
                   onChange={(e) => setItemFormData({ ...itemFormData, remark: e.target.value })}
                   placeholder="Warranty period, maintenance notes, certifications..."
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -925,13 +925,13 @@ export const ItemMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsItemModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   {editingItem ? 'Save Changes' : 'Create Item'}
                 </button>
@@ -969,7 +969,7 @@ export const ItemMasterView: React.FC = () => {
                   value={typeFormData.description}
                   onChange={(e) => setTypeFormData({ ...typeFormData, description: e.target.value })}
                   placeholder="e.g. Architectural Acrylic Letters"
-                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
+                  className="w-full px-3 py-2 bg-[var(--bg)] border border-[var(--border)] rounded-sm text-xs text-[var(--text)] focus:outline-none focus:border-[var(--accent)]"
                 />
               </div>
 
@@ -977,13 +977,13 @@ export const ItemMasterView: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setIsTypeModalOpen(false)}
-                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded"
+                  className="px-4 py-2 text-xs font-mono text-[var(--text-dim)] hover:text-[var(--text)] border border-[var(--border)] rounded-sm"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 text-xs font-semibold rounded bg-[var(--accent)] hover:opacity-90 text-[#1E1B18]"
+                  className="px-4 py-2 text-xs font-semibold rounded-sm bg-[var(--accent)] hover:opacity-90 text-[var(--on-accent)]"
                 >
                   {editingType ? 'Save Changes' : 'Create Type'}
                 </button>
