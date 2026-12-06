@@ -161,6 +161,17 @@
   input[type="radio"] {
     accent-color: var(--accent);
   }
+  /* Keep browser autofill from painting fields grey/yellow */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover {
+    -webkit-text-fill-color: var(--text);
+    -webkit-box-shadow: 0 0 0 1000px var(--bg) inset;
+    caret-color: var(--text);
+  }
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text);
+    -webkit-box-shadow: 0 0 0 1000px var(--bg) inset, 0 0 0 3px var(--ring);
+  }
 
   button {
     transition-property: color, background-color, border-color, box-shadow, transform, opacity;
